@@ -1,0 +1,943 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VBAコード記述練習 60問</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Meiryo,"Noto Sans JP",sans-serif;background:#edf3f4;color:#253a42;line-height:1.7}main{max-width:1100px;margin:auto;padding:24px}header{background:#183d48;color:white;padding:32px;border-radius:16px;box-shadow:0 5px 18px #1c405021}h1{font-size:clamp(24px,4vw,38px);margin:0}header p{margin:5px 0 18px;color:#e3eeee}.progress{background:#fff3;border-radius:12px;height:12px;overflow:hidden}.bar{background:#74d3b2;width:0%;height:100%;transition:.2s}.tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#edf3f4f5;padding:14px 0;border-bottom:1px solid #d0dee1}select,input[type=search],button{font:inherit;border:1px solid #a2b9bd;border-radius:8px;padding:8px 12px;background:white;color:inherit}input[type=search]{flex:1;min-width:160px}.guide{padding:14px 20px;background:white;border-radius:10px;margin:18px 0}article{background:white;margin:18px 0;padding:22px 25px;border-radius:12px;border-left:7px solid var(--accent);box-shadow:0 3px 12px #203e4612}article[hidden]{display:none}.topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.num{color:white;background:var(--accent);padding:3px 11px;border-radius:6px;font-weight:bold}.tag{color:var(--accent);font-weight:bold}.done{margin-left:auto;color:#52686a;font-size:14px}h2{margin:8px 0 4px;font-size:23px}.task{font-weight:600;margin:6px 0 16px}table{width:100%;border-collapse:collapse;font-size:14px;table-layout:auto;margin:10px 0 18px}th,td{text-align:left;border-bottom:1px solid #dce8eb;padding:8px;overflow-wrap:anywhere}th{background:#e7f0f3;color:#304b56}.after{background:#e7f6ec;color:#17613b}.code-label{display:block;font-weight:bold}textarea:not([hidden]){display:block;width:100%;font:15px/1.55 Consolas,monospace;background:#f7fafb;border:1px solid #b9cbd1;border-radius:8px;resize:vertical;padding:12px;margin:6px 0 14px}details{border:1px solid #d0e0e3;border-radius:8px;margin:8px 0}summary{cursor:pointer;padding:11px 14px;font-weight:bold;color:var(--accent)}details>div{padding:0 14px 14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1c3039;color:#eaf6f1;padding:16px;border-radius:8px;font:14px/1.6 Consolas,monospace}.mono{font:13px Consolas,monospace;color:#2d4c62}.copy{cursor:pointer;background:#e9f2f5; margin:0 0 8px}.copy:hover{background:#d5e9ef}.notice{color:#536971;font-size:13px}.explain td:first-child{width:45%}@media(max-width:600px){main{padding:10px}article{padding:15px}th,td{padding:5px;font-size:12px}header{padding:20px}h2{font-size:20px}}@media print{.tools,.done,.copy,.code-label,textarea,.guide{display:none!important}header{background:white;color:black;padding:0;box-shadow:none}header p,.progress{display:none}article{box-shadow:none;border:1px solid #bbb;break-inside:avoid;margin:8px 0}details{display:none}}
+</style></head><body><main><header><h1>VBAコード記述練習 60問</h1><p>Excel 2024 / 基礎 → 標準 → 応用</p><strong id="progressText">0 / 60問 完了</strong><div class="progress"><div class="bar" id="bar"></div></div></header><div class="guide"><strong>使い方</strong><p>Excelファイルをコピーし、名前を付けて保存で「Excel マクロ有効ブック（*.xlsm）」を選択。問題の対象シートを開いて Alt+F11、［挿入］→［標準モジュール］。コードを入力してから、対象シートを選び Alt+F8 で指定のマクロを実行。スコープ問題はモジュールの宣言セクション（最初のSubより上）に共有変数を置き、指定順に実行。</p><div class="notice">下書きと完了チェックは、このHTMLを開いたブラウザー内に保存されます（保存できない環境では今回の画面内のみ）。コードは自動採点・実行されないため、Excelで動作を確認してください。</div></div><div class="tools"><select id="section" aria-label="単元"><option value="all">全60問</option><option value="0">セル指定</option><option value="1">値と数式</option><option value="2">シート操作</option><option value="3">変数と定数</option><option value="4">Offset</option><option value="5">スコープ</option><option value="6">総合演習</option></select><input type="search" id="search" placeholder="問題番号・キーワードで検索" aria-label="検索"><label><input type="checkbox" id="todo"> 未完了のみ</label><span id="filtered"></span></div><article id="q01" data-section="0" data-search="商品名の登録 B7に&quot;ボールペン&quot;（商品名）を入力する。Rangeを使うこと。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q01</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="01"> 完了</label></div>
+  <h2>商品名の登録</h2><p class="task">B7に&quot;ボールペン&quot;（商品名）を入力する。Rangeを使うこと。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!B7</td><td>商品名</td><td>（空欄）</td><td class="after">ボールペン</td></tr></tbody></table>
+  <label class="code-label" for="entry01">自分のコード（下書き）</label><textarea id="entry01" rows="5" data-entry="01" spellcheck="false" placeholder="Sub Q01()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>行番号と列番号の対応を確認。文字列はダブルクォーテーションで囲む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q01()
+    Range(&quot;B7&quot;).Value = &quot;ボールペン&quot;
+End Sub</code></pre><button class="copy" data-copy="model01">コードをコピー</button><textarea hidden id="model01">Sub Q01()
+    Range(&quot;B7&quot;).Value = &quot;ボールペン&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q01()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;B7&quot;).Value = &quot;ボールペン&quot;</td><td>B7の値として&quot;ボールペン&quot;を設定する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q02" data-section="0" data-search="数量の登録 D15に24（数量）を入力する。Rangeを使うこと。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q02</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="02"> 完了</label></div>
+  <h2>数量の登録</h2><p class="task">D15に24（数量）を入力する。Rangeを使うこと。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!D15</td><td>数量</td><td>（空欄）</td><td class="after">24</td></tr></tbody></table>
+  <label class="code-label" for="entry02">自分のコード（下書き）</label><textarea id="entry02" rows="5" data-entry="02" spellcheck="false" placeholder="Sub Q02()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>行番号と列番号の対応を確認。文字列はダブルクォーテーションで囲む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q02()
+    Range(&quot;D15&quot;).Value = 24
+End Sub</code></pre><button class="copy" data-copy="model02">コードをコピー</button><textarea hidden id="model02">Sub Q02()
+    Range(&quot;D15&quot;).Value = 24
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q02()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D15&quot;).Value = 24</td><td>D15の値として24を設定する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q03" data-section="0" data-search="受付状況の登録 B23に&quot;受付済&quot;（受付状況）、D23に3（件数）を入力する。Rangeを使うこと。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q03</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="03"> 完了</label></div>
+  <h2>受付状況の登録</h2><p class="task">B23に&quot;受付済&quot;（受付状況）、D23に3（件数）を入力する。Rangeを使うこと。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!B23</td><td>受付状況</td><td>（空欄）</td><td class="after">受付済</td></tr><tr><td>セル指定!D23</td><td>件数</td><td>（空欄）</td><td class="after">3</td></tr></tbody></table>
+  <label class="code-label" for="entry03">自分のコード（下書き）</label><textarea id="entry03" rows="6" data-entry="03" spellcheck="false" placeholder="Sub Q03()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>行番号と列番号の対応を確認。文字列はダブルクォーテーションで囲む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q03()
+    Range(&quot;B23&quot;).Value = &quot;受付済&quot;
+    Range(&quot;D23&quot;).Value = 3
+End Sub</code></pre><button class="copy" data-copy="model03">コードをコピー</button><textarea hidden id="model03">Sub Q03()
+    Range(&quot;B23&quot;).Value = &quot;受付済&quot;
+    Range(&quot;D23&quot;).Value = 3
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q03()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;B23&quot;).Value = &quot;受付済&quot;</td><td>B23の値として&quot;受付済&quot;を設定する。</td></tr><tr><td class="mono">Range(&quot;D23&quot;).Value = 3</td><td>D23の値として3を設定する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q04" data-section="0" data-search="担当者の入力 C31に&quot;佐藤&quot;（担当者）を入力する。Cellsを使うこと。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q04</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="04"> 完了</label></div>
+  <h2>担当者の入力</h2><p class="task">C31に&quot;佐藤&quot;（担当者）を入力する。Cellsを使うこと。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!C31</td><td>担当者</td><td>（空欄）</td><td class="after">佐藤</td></tr></tbody></table>
+  <label class="code-label" for="entry04">自分のコード（下書き）</label><textarea id="entry04" rows="5" data-entry="04" spellcheck="false" placeholder="Sub Q04()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>行番号と列番号の対応を確認。文字列はダブルクォーテーションで囲む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q04()
+    Cells(31, 3).Value = &quot;佐藤&quot;
+End Sub</code></pre><button class="copy" data-copy="model04">コードをコピー</button><textarea hidden id="model04">Sub Q04()
+    Cells(31, 3).Value = &quot;佐藤&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q04()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Cells(31, 3).Value = &quot;佐藤&quot;</td><td>行31・列3（C31）に&quot;佐藤&quot;を代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q05" data-section="0" data-search="金額の入力 E39に12500（金額）を入力する。Cellsを使うこと。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q05</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="05"> 完了</label></div>
+  <h2>金額の入力</h2><p class="task">E39に12500（金額）を入力する。Cellsを使うこと。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!E39</td><td>金額</td><td>（空欄）</td><td class="after">12500</td></tr></tbody></table>
+  <label class="code-label" for="entry05">自分のコード（下書き）</label><textarea id="entry05" rows="5" data-entry="05" spellcheck="false" placeholder="Sub Q05()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>行番号と列番号の対応を確認。文字列はダブルクォーテーションで囲む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q05()
+    Cells(39, 5).Value = 12500
+End Sub</code></pre><button class="copy" data-copy="model05">コードをコピー</button><textarea hidden id="model05">Sub Q05()
+    Cells(39, 5).Value = 12500
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q05()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Cells(39, 5).Value = 12500</td><td>行39・列5（E39）に12500を代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q06" data-section="0" data-search="商品マスタの作成 B47に&quot;P-101&quot;（商品コード）、C47に&quot;ノート&quot;（商品名）、D47に180（単価）を入力する。Cellsを使うこと。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q06</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="06"> 完了</label></div>
+  <h2>商品マスタの作成</h2><p class="task">B47に&quot;P-101&quot;（商品コード）、C47に&quot;ノート&quot;（商品名）、D47に180（単価）を入力する。Cellsを使うこと。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!B47</td><td>商品コード</td><td>（空欄）</td><td class="after">P-101</td></tr><tr><td>セル指定!C47</td><td>商品名</td><td>（空欄）</td><td class="after">ノート</td></tr><tr><td>セル指定!D47</td><td>単価</td><td>（空欄）</td><td class="after">180</td></tr></tbody></table>
+  <label class="code-label" for="entry06">自分のコード（下書き）</label><textarea id="entry06" rows="7" data-entry="06" spellcheck="false" placeholder="Sub Q06()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>行番号と列番号の対応を確認。文字列はダブルクォーテーションで囲む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q06()
+    Cells(47, 2).Value = &quot;P-101&quot;
+    Cells(47, 3).Value = &quot;ノート&quot;
+    Cells(47, 4).Value = 180
+End Sub</code></pre><button class="copy" data-copy="model06">コードをコピー</button><textarea hidden id="model06">Sub Q06()
+    Cells(47, 2).Value = &quot;P-101&quot;
+    Cells(47, 3).Value = &quot;ノート&quot;
+    Cells(47, 4).Value = 180
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q06()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Cells(47, 2).Value = &quot;P-101&quot;</td><td>行47・列2（B47）に&quot;P-101&quot;を代入する。</td></tr><tr><td class="mono">Cells(47, 3).Value = &quot;ノート&quot;</td><td>行47・列3（C47）に&quot;ノート&quot;を代入する。</td></tr><tr><td class="mono">Cells(47, 4).Value = 180</td><td>行47・列4（D47）に180を代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q07" data-section="0" data-search="顧客名の複写 B55の元の顧客名を取得し、D55へ転記する。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q07</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="07"> 完了</label></div>
+  <h2>顧客名の複写</h2><p class="task">B55の元の顧客名を取得し、D55へ転記する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!B55</td><td>元の顧客名</td><td>株式会社青空</td><td class="after">変更なし</td></tr><tr><td>セル指定!D55</td><td>転記先</td><td>（空欄）</td><td class="after">株式会社青空</td></tr></tbody></table>
+  <label class="code-label" for="entry07">自分のコード（下書き）</label><textarea id="entry07" rows="5" data-entry="07" spellcheck="false" placeholder="Sub Q07()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>代入先が左辺、取得元が右辺。既存値の上書きもValueで行う。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q07()
+    Range(&quot;D55&quot;).Value = Range(&quot;B55&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model07">コードをコピー</button><textarea hidden id="model07">Sub Q07()
+    Range(&quot;D55&quot;).Value = Range(&quot;B55&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q07()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D55&quot;).Value = Range(&quot;B55&quot;).Value</td><td>B55の値を読み取り、D55へ代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q08" data-section="0" data-search="在庫数を別欄に転記 C63の在庫数を取得し、E63へ転記する。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q08</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="08"> 完了</label></div>
+  <h2>在庫数を別欄に転記</h2><p class="task">C63の在庫数を取得し、E63へ転記する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!C63</td><td>在庫数</td><td>86</td><td class="after">変更なし</td></tr><tr><td>セル指定!E63</td><td>確認用</td><td>（空欄）</td><td class="after">86</td></tr></tbody></table>
+  <label class="code-label" for="entry08">自分のコード（下書き）</label><textarea id="entry08" rows="5" data-entry="08" spellcheck="false" placeholder="Sub Q08()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>代入先が左辺、取得元が右辺。既存値の上書きもValueで行う。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q08()
+    Range(&quot;E63&quot;).Value = Range(&quot;C63&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model08">コードをコピー</button><textarea hidden id="model08">Sub Q08()
+    Range(&quot;E63&quot;).Value = Range(&quot;C63&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q08()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;E63&quot;).Value = Range(&quot;C63&quot;).Value</td><td>C63の値を読み取り、E63へ代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q09" data-section="0" data-search="入力値の更新 B71の「未処理」を「処理済」に変更する。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q09</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="09"> 完了</label></div>
+  <h2>入力値の更新</h2><p class="task">B71の「未処理」を「処理済」に変更する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!B71</td><td>処理状況</td><td>未処理</td><td class="after">処理済</td></tr></tbody></table>
+  <label class="code-label" for="entry09">自分のコード（下書き）</label><textarea id="entry09" rows="5" data-entry="09" spellcheck="false" placeholder="Sub Q09()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>代入先が左辺、取得元が右辺。既存値の上書きもValueで行う。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q09()
+    Range(&quot;B71&quot;).Value = &quot;処理済&quot;
+End Sub</code></pre><button class="copy" data-copy="model09">コードをコピー</button><textarea hidden id="model09">Sub Q09()
+    Range(&quot;B71&quot;).Value = &quot;処理済&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q09()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;B71&quot;).Value = &quot;処理済&quot;</td><td>B71の値として&quot;処理済&quot;を設定する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q10" data-section="0" data-search="数量と単価を並べ直す B79の数量をE79へ、C79の単価をD79へ転記する。" style="--accent:#197A65">
+  <div class="topline"><span class="num">Q10</span><span class="tag">基礎 / セル指定</span><label class="done"><input type="checkbox" data-done="10"> 完了</label></div>
+  <h2>数量と単価を並べ直す</h2><p class="task">B79の数量をE79へ、C79の単価をD79へ転記する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>セル指定!B79</td><td>数量</td><td>12</td><td class="after">変更なし</td></tr><tr><td>セル指定!C79</td><td>単価</td><td>250</td><td class="after">変更なし</td></tr><tr><td>セル指定!D79</td><td>転記先単価</td><td>（空欄）</td><td class="after">250</td></tr><tr><td>セル指定!E79</td><td>転記先数量</td><td>（空欄）</td><td class="after">12</td></tr></tbody></table>
+  <label class="code-label" for="entry10">自分のコード（下書き）</label><textarea id="entry10" rows="6" data-entry="10" spellcheck="false" placeholder="Sub Q10()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>代入先が左辺、取得元が右辺。既存値の上書きもValueで行う。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q10()
+    Range(&quot;E79&quot;).Value = Range(&quot;B79&quot;).Value
+    Range(&quot;D79&quot;).Value = Range(&quot;C79&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model10">コードをコピー</button><textarea hidden id="model10">Sub Q10()
+    Range(&quot;E79&quot;).Value = Range(&quot;B79&quot;).Value
+    Range(&quot;D79&quot;).Value = Range(&quot;C79&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q10()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;E79&quot;).Value = Range(&quot;B79&quot;).Value</td><td>B79の数量を取得し、E79へ入力する。</td></tr><tr><td class="mono">Range(&quot;D79&quot;).Value = Range(&quot;C79&quot;).Value</td><td>C79の単価をD79へ入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q11" data-section="1" data-search="売上金額 B7（単価）とC7（数量）を使い、D7に売上金額を求める数式をFormulaで入力する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q11</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="11"> 完了</label></div>
+  <h2>売上金額</h2><p class="task">B7（単価）とC7（数量）を使い、D7に売上金額を求める数式をFormulaで入力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B7</td><td>単価</td><td>350</td><td class="after">変更なし</td></tr><tr><td>値と数式!C7</td><td>数量</td><td>8</td><td class="after">変更なし</td></tr><tr><td>値と数式!D7</td><td>売上金額</td><td>（空欄）</td><td class="after">2800／数式 =B7*C7</td></tr></tbody></table>
+  <label class="code-label" for="entry11">自分のコード（下書き）</label><textarea id="entry11" rows="5" data-entry="11" spellcheck="false" placeholder="Sub Q11()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Formulaの右辺は = から始まる文字列にする。数値を直接入力しない。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q11()
+    Range(&quot;D7&quot;).Formula = &quot;=B7*C7&quot;
+End Sub</code></pre><button class="copy" data-copy="model11">コードをコピー</button><textarea hidden id="model11">Sub Q11()
+    Range(&quot;D7&quot;).Formula = &quot;=B7*C7&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q11()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D7&quot;).Formula = &quot;=B7*C7&quot;</td><td>D7に数式 =B7*C7 を設定する。Excelが計算結果 2800 を表示する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q12" data-section="1" data-search="在庫差引 B15（現在庫）とC15（出庫）を使い、D15に在庫差引を求める数式をFormulaで入力する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q12</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="12"> 完了</label></div>
+  <h2>在庫差引</h2><p class="task">B15（現在庫）とC15（出庫）を使い、D15に在庫差引を求める数式をFormulaで入力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B15</td><td>現在庫</td><td>75</td><td class="after">変更なし</td></tr><tr><td>値と数式!C15</td><td>出庫</td><td>18</td><td class="after">変更なし</td></tr><tr><td>値と数式!D15</td><td>在庫差引</td><td>（空欄）</td><td class="after">57／数式 =B15-C15</td></tr></tbody></table>
+  <label class="code-label" for="entry12">自分のコード（下書き）</label><textarea id="entry12" rows="5" data-entry="12" spellcheck="false" placeholder="Sub Q12()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Formulaの右辺は = から始まる文字列にする。数値を直接入力しない。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q12()
+    Range(&quot;D15&quot;).Formula = &quot;=B15-C15&quot;
+End Sub</code></pre><button class="copy" data-copy="model12">コードをコピー</button><textarea hidden id="model12">Sub Q12()
+    Range(&quot;D15&quot;).Formula = &quot;=B15-C15&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q12()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D15&quot;).Formula = &quot;=B15-C15&quot;</td><td>D15に数式 =B15-C15 を設定する。Excelが計算結果 57 を表示する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q13" data-section="1" data-search="交通費合計 B23（往路）とC23（復路）を使い、D23に交通費合計を求める数式をFormulaで入力する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q13</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="13"> 完了</label></div>
+  <h2>交通費合計</h2><p class="task">B23（往路）とC23（復路）を使い、D23に交通費合計を求める数式をFormulaで入力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B23</td><td>往路</td><td>420</td><td class="after">変更なし</td></tr><tr><td>値と数式!C23</td><td>復路</td><td>420</td><td class="after">変更なし</td></tr><tr><td>値と数式!D23</td><td>交通費合計</td><td>（空欄）</td><td class="after">840／数式 =B23+C23</td></tr></tbody></table>
+  <label class="code-label" for="entry13">自分のコード（下書き）</label><textarea id="entry13" rows="5" data-entry="13" spellcheck="false" placeholder="Sub Q13()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Formulaの右辺は = から始まる文字列にする。数値を直接入力しない。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q13()
+    Range(&quot;D23&quot;).Formula = &quot;=B23+C23&quot;
+End Sub</code></pre><button class="copy" data-copy="model13">コードをコピー</button><textarea hidden id="model13">Sub Q13()
+    Range(&quot;D23&quot;).Formula = &quot;=B23+C23&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q13()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D23&quot;).Formula = &quot;=B23+C23&quot;</td><td>D23に数式 =B23+C23 を設定する。Excelが計算結果 840 を表示する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q14" data-section="1" data-search="1人当たり費用 B31（合計費用）とC31（人数）を使い、D31に1人当たり費用を求める数式をFormulaで入力する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q14</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="14"> 完了</label></div>
+  <h2>1人当たり費用</h2><p class="task">B31（合計費用）とC31（人数）を使い、D31に1人当たり費用を求める数式をFormulaで入力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B31</td><td>合計費用</td><td>12000</td><td class="after">変更なし</td></tr><tr><td>値と数式!C31</td><td>人数</td><td>6</td><td class="after">変更なし</td></tr><tr><td>値と数式!D31</td><td>1人当たり費用</td><td>（空欄）</td><td class="after">2000／数式 =B31/C31</td></tr></tbody></table>
+  <label class="code-label" for="entry14">自分のコード（下書き）</label><textarea id="entry14" rows="5" data-entry="14" spellcheck="false" placeholder="Sub Q14()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Formulaの右辺は = から始まる文字列にする。数値を直接入力しない。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q14()
+    Range(&quot;D31&quot;).Formula = &quot;=B31/C31&quot;
+End Sub</code></pre><button class="copy" data-copy="model14">コードをコピー</button><textarea hidden id="model14">Sub Q14()
+    Range(&quot;D31&quot;).Formula = &quot;=B31/C31&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q14()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D31&quot;).Formula = &quot;=B31/C31&quot;</td><td>D31に数式 =B31/C31 を設定する。Excelが計算結果 2000 を表示する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q15" data-section="1" data-search="円表示の取得 B39（表示「1,500円」）のValueをD39に、TextをE39に代入する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q15</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="15"> 完了</label></div>
+  <h2>円表示の取得</h2><p class="task">B39（表示「1,500円」）のValueをD39に、TextをE39に代入する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B39</td><td>取得元</td><td>1,500円（値：1500）</td><td class="after">変更なし</td></tr><tr><td>値と数式!D39</td><td>値</td><td>（空欄）</td><td class="after">1500</td></tr><tr><td>値と数式!E39</td><td>表示文字列</td><td>（空欄）</td><td class="after">1,500円</td></tr></tbody></table>
+  <label class="code-label" for="entry15">自分のコード（下書き）</label><textarea id="entry15" rows="6" data-entry="15" spellcheck="false" placeholder="Sub Q15()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Valueは値、Textは見た目の文字列。転記先の表示文字列欄は文字列書式。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q15()
+    Range(&quot;D39&quot;).Value = Range(&quot;B39&quot;).Value
+    Range(&quot;E39&quot;).Value = Range(&quot;B39&quot;).Text
+End Sub</code></pre><button class="copy" data-copy="model15">コードをコピー</button><textarea hidden id="model15">Sub Q15()
+    Range(&quot;D39&quot;).Value = Range(&quot;B39&quot;).Value
+    Range(&quot;E39&quot;).Value = Range(&quot;B39&quot;).Text
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q15()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D39&quot;).Value = Range(&quot;B39&quot;).Value</td><td>内部の値 1500 をD39に書き込む。</td></tr><tr><td class="mono">Range(&quot;E39&quot;).Value = Range(&quot;B39&quot;).Text</td><td>表示文字列「1,500円」をE39に書き込む。Textは読み取り専用。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q16" data-section="1" data-search="割合表示の取得 B47（表示「25%」）のValueをD47に、TextをE47に代入する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q16</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="16"> 完了</label></div>
+  <h2>割合表示の取得</h2><p class="task">B47（表示「25%」）のValueをD47に、TextをE47に代入する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B47</td><td>取得元</td><td>25%（値：0.25）</td><td class="after">変更なし</td></tr><tr><td>値と数式!D47</td><td>値</td><td>（空欄）</td><td class="after">0.25</td></tr><tr><td>値と数式!E47</td><td>表示文字列</td><td>（空欄）</td><td class="after">25%</td></tr></tbody></table>
+  <label class="code-label" for="entry16">自分のコード（下書き）</label><textarea id="entry16" rows="6" data-entry="16" spellcheck="false" placeholder="Sub Q16()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Valueは値、Textは見た目の文字列。転記先の表示文字列欄は文字列書式。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q16()
+    Range(&quot;D47&quot;).Value = Range(&quot;B47&quot;).Value
+    Range(&quot;E47&quot;).Value = Range(&quot;B47&quot;).Text
+End Sub</code></pre><button class="copy" data-copy="model16">コードをコピー</button><textarea hidden id="model16">Sub Q16()
+    Range(&quot;D47&quot;).Value = Range(&quot;B47&quot;).Value
+    Range(&quot;E47&quot;).Value = Range(&quot;B47&quot;).Text
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q16()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D47&quot;).Value = Range(&quot;B47&quot;).Value</td><td>内部の値 0.25 をD47に書き込む。</td></tr><tr><td class="mono">Range(&quot;E47&quot;).Value = Range(&quot;B47&quot;).Text</td><td>表示文字列「25%」をE47に書き込む。Textは読み取り専用。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q17" data-section="1" data-search="商品番号の表示取得 B55（表示「0042」）のValueをD55に、TextをE55に代入する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q17</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="17"> 完了</label></div>
+  <h2>商品番号の表示取得</h2><p class="task">B55（表示「0042」）のValueをD55に、TextをE55に代入する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B55</td><td>取得元</td><td>0042（値：42）</td><td class="after">変更なし</td></tr><tr><td>値と数式!D55</td><td>値</td><td>（空欄）</td><td class="after">42</td></tr><tr><td>値と数式!E55</td><td>表示文字列</td><td>（空欄）</td><td class="after">0042</td></tr></tbody></table>
+  <label class="code-label" for="entry17">自分のコード（下書き）</label><textarea id="entry17" rows="6" data-entry="17" spellcheck="false" placeholder="Sub Q17()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Valueは値、Textは見た目の文字列。転記先の表示文字列欄は文字列書式。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q17()
+    Range(&quot;D55&quot;).Value = Range(&quot;B55&quot;).Value
+    Range(&quot;E55&quot;).Value = Range(&quot;B55&quot;).Text
+End Sub</code></pre><button class="copy" data-copy="model17">コードをコピー</button><textarea hidden id="model17">Sub Q17()
+    Range(&quot;D55&quot;).Value = Range(&quot;B55&quot;).Value
+    Range(&quot;E55&quot;).Value = Range(&quot;B55&quot;).Text
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q17()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D55&quot;).Value = Range(&quot;B55&quot;).Value</td><td>内部の値 42 をD55に書き込む。</td></tr><tr><td class="mono">Range(&quot;E55&quot;).Value = Range(&quot;B55&quot;).Text</td><td>表示文字列「0042」をE55に書き込む。Textは読み取り専用。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q18" data-section="1" data-search="数式の結果だけを転記 D63の計算結果だけをE63に入力する。数式は不要。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q18</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="18"> 完了</label></div>
+  <h2>数式の結果だけを転記</h2><p class="task">D63の計算結果だけをE63に入力する。数式は不要。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B63</td><td>単価</td><td>200</td><td class="after">変更なし</td></tr><tr><td>値と数式!C63</td><td>数量</td><td>6</td><td class="after">変更なし</td></tr><tr><td>値と数式!D63</td><td>金額</td><td>=B63*C63（計算結果：1,200）</td><td class="after">変更なし</td></tr><tr><td>値と数式!E63</td><td>結果のみ</td><td>（空欄）</td><td class="after">1200</td></tr></tbody></table>
+  <label class="code-label" for="entry18">自分のコード（下書き）</label><textarea id="entry18" rows="5" data-entry="18" spellcheck="false" placeholder="Sub Q18()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Formulaは数式の文字列、Valueは計算結果。数式の記録欄は文字列書式。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q18()
+    Range(&quot;E63&quot;).Value = Range(&quot;D63&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model18">コードをコピー</button><textarea hidden id="model18">Sub Q18()
+    Range(&quot;E63&quot;).Value = Range(&quot;D63&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q18()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;E63&quot;).Value = Range(&quot;D63&quot;).Value</td><td>D63の計算結果を取得し、E63のValueに代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q19" data-section="1" data-search="数式そのものを記録 D71の数式をFormulaで取得し、文字列としてE71に記録する。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q19</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="19"> 完了</label></div>
+  <h2>数式そのものを記録</h2><p class="task">D71の数式をFormulaで取得し、文字列としてE71に記録する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B71</td><td>単価</td><td>200</td><td class="after">変更なし</td></tr><tr><td>値と数式!C71</td><td>数量</td><td>6</td><td class="after">変更なし</td></tr><tr><td>値と数式!D71</td><td>金額</td><td>=B71*C71（計算結果：1,200）</td><td class="after">変更なし</td></tr><tr><td>値と数式!E71</td><td>数式の記録</td><td>（空欄）</td><td class="after">=B71*C71</td></tr></tbody></table>
+  <label class="code-label" for="entry19">自分のコード（下書き）</label><textarea id="entry19" rows="5" data-entry="19" spellcheck="false" placeholder="Sub Q19()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Formulaは数式の文字列、Valueは計算結果。数式の記録欄は文字列書式。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q19()
+    Range(&quot;E71&quot;).Value = Range(&quot;D71&quot;).Formula
+End Sub</code></pre><button class="copy" data-copy="model19">コードをコピー</button><textarea hidden id="model19">Sub Q19()
+    Range(&quot;E71&quot;).Value = Range(&quot;D71&quot;).Formula
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q19()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;E71&quot;).Value = Range(&quot;D71&quot;).Formula</td><td>D71の数式文字列を取得し、E71のValueに代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q20" data-section="1" data-search="数式を別セルへ再設定 D79の数式を取得し、E79にも同じ数式を設定する。参照先は変えない。" style="--accent:#287AB0">
+  <div class="topline"><span class="num">Q20</span><span class="tag">基礎 / 値と数式</span><label class="done"><input type="checkbox" data-done="20"> 完了</label></div>
+  <h2>数式を別セルへ再設定</h2><p class="task">D79の数式を取得し、E79にも同じ数式を設定する。参照先は変えない。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>値と数式!B79</td><td>単価</td><td>200</td><td class="after">変更なし</td></tr><tr><td>値と数式!C79</td><td>数量</td><td>6</td><td class="after">変更なし</td></tr><tr><td>値と数式!D79</td><td>金額</td><td>=B79*C79（計算結果：1,200）</td><td class="after">変更なし</td></tr><tr><td>値と数式!E79</td><td>新しい数式</td><td>（空欄）</td><td class="after">1200／数式 =B79*C79</td></tr></tbody></table>
+  <label class="code-label" for="entry20">自分のコード（下書き）</label><textarea id="entry20" rows="5" data-entry="20" spellcheck="false" placeholder="Sub Q20()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Formulaは数式の文字列、Valueは計算結果。数式の記録欄は文字列書式。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q20()
+    Range(&quot;E79&quot;).Formula = Range(&quot;D79&quot;).Formula
+End Sub</code></pre><button class="copy" data-copy="model20">コードをコピー</button><textarea hidden id="model20">Sub Q20()
+    Range(&quot;E79&quot;).Formula = Range(&quot;D79&quot;).Formula
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q20()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;E79&quot;).Formula = Range(&quot;D79&quot;).Formula</td><td>D79の数式文字列を取得し、E79のFormulaに代入する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q21" data-section="2" data-search="顧客名の転記 転記元!B7からシート操作!D7へ顧客名を転記。Sheetsで両シートを指定すること。" style="--accent:#AD6B20">
+  <div class="topline"><span class="num">Q21</span><span class="tag">標準 / シート操作</span><label class="done"><input type="checkbox" data-done="21"> 完了</label></div>
+  <h2>顧客名の転記</h2><p class="task">転記元!B7からシート操作!D7へ顧客名を転記。Sheetsで両シートを指定すること。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B7</td><td>顧客名</td><td>株式会社みどり</td><td class="after">変更なし</td></tr><tr><td>シート操作!D7</td><td>顧客名</td><td>（空欄）</td><td class="after">株式会社みどり</td></tr></tbody></table>
+  <label class="code-label" for="entry21">自分のコード（下書き）</label><textarea id="entry21" rows="5" data-entry="21" spellcheck="false" placeholder="Sub Q21()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Sheets(&quot;転記元&quot;)で取得元、Sheets(&quot;シート操作&quot;)で転記先を明確に指定。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q21()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D7&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B7&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model21">コードをコピー</button><textarea hidden id="model21">Sub Q21()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D7&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B7&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q21()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;D7&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B7&quot;).Value</td><td>転記元のB7から顧客名を取得し、シート操作のD7に書き込む。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q22" data-section="2" data-search="商品情報の転記 転記元!B15からシート操作!D15へ商品コードを転記。転記元!C15からシート操作!E15へ商品名を転記。Sheetsで両シートを指定すること。" style="--accent:#AD6B20">
+  <div class="topline"><span class="num">Q22</span><span class="tag">標準 / シート操作</span><label class="done"><input type="checkbox" data-done="22"> 完了</label></div>
+  <h2>商品情報の転記</h2><p class="task">転記元!B15からシート操作!D15へ商品コードを転記。転記元!C15からシート操作!E15へ商品名を転記。Sheetsで両シートを指定すること。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B15</td><td>商品コード</td><td>P-007</td><td class="after">変更なし</td></tr><tr><td>シート操作!D15</td><td>商品コード</td><td>（空欄）</td><td class="after">P-007</td></tr><tr><td>転記元!C15</td><td>商品名</td><td>クリアファイル</td><td class="after">変更なし</td></tr><tr><td>シート操作!E15</td><td>商品名</td><td>（空欄）</td><td class="after">クリアファイル</td></tr></tbody></table>
+  <label class="code-label" for="entry22">自分のコード（下書き）</label><textarea id="entry22" rows="6" data-entry="22" spellcheck="false" placeholder="Sub Q22()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Sheets(&quot;転記元&quot;)で取得元、Sheets(&quot;シート操作&quot;)で転記先を明確に指定。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q22()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D15&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B15&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;E15&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C15&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model22">コードをコピー</button><textarea hidden id="model22">Sub Q22()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D15&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B15&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;E15&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C15&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q22()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;D15&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B15&quot;).Value</td><td>転記元のB15から商品コードを取得し、シート操作のD15に書き込む。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;E15&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C15&quot;).Value</td><td>転記元のC15から商品名を取得し、シート操作のE15に書き込む。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q23" data-section="2" data-search="月次売上の転記 転記元!B23からシート操作!D23へ売上高を転記。転記元!C23からシート操作!E23へ件数を転記。Sheetsで両シートを指定すること。" style="--accent:#AD6B20">
+  <div class="topline"><span class="num">Q23</span><span class="tag">標準 / シート操作</span><label class="done"><input type="checkbox" data-done="23"> 完了</label></div>
+  <h2>月次売上の転記</h2><p class="task">転記元!B23からシート操作!D23へ売上高を転記。転記元!C23からシート操作!E23へ件数を転記。Sheetsで両シートを指定すること。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B23</td><td>売上高</td><td>850000</td><td class="after">変更なし</td></tr><tr><td>シート操作!D23</td><td>売上高</td><td>（空欄）</td><td class="after">850000</td></tr><tr><td>転記元!C23</td><td>件数</td><td>125</td><td class="after">変更なし</td></tr><tr><td>シート操作!E23</td><td>件数</td><td>（空欄）</td><td class="after">125</td></tr></tbody></table>
+  <label class="code-label" for="entry23">自分のコード（下書き）</label><textarea id="entry23" rows="6" data-entry="23" spellcheck="false" placeholder="Sub Q23()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Sheets(&quot;転記元&quot;)で取得元、Sheets(&quot;シート操作&quot;)で転記先を明確に指定。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q23()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D23&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B23&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;E23&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C23&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model23">コードをコピー</button><textarea hidden id="model23">Sub Q23()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D23&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B23&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;E23&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C23&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q23()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;D23&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B23&quot;).Value</td><td>転記元のB23から売上高を取得し、シート操作のD23に書き込む。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;E23&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C23&quot;).Value</td><td>転記元のC23から件数を取得し、シート操作のE23に書き込む。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q24" data-section="2" data-search="送り先情報の転記 転記元!B31からシート操作!D31へ郵便番号を転記。転記元!C31からシート操作!E31へ住所を転記。Sheetsで両シートを指定すること。" style="--accent:#AD6B20">
+  <div class="topline"><span class="num">Q24</span><span class="tag">標準 / シート操作</span><label class="done"><input type="checkbox" data-done="24"> 完了</label></div>
+  <h2>送り先情報の転記</h2><p class="task">転記元!B31からシート操作!D31へ郵便番号を転記。転記元!C31からシート操作!E31へ住所を転記。Sheetsで両シートを指定すること。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B31</td><td>郵便番号</td><td>810-0001</td><td class="after">変更なし</td></tr><tr><td>シート操作!D31</td><td>郵便番号</td><td>（空欄）</td><td class="after">810-0001</td></tr><tr><td>転記元!C31</td><td>住所</td><td>福岡市中央区</td><td class="after">変更なし</td></tr><tr><td>シート操作!E31</td><td>住所</td><td>（空欄）</td><td class="after">福岡市中央区</td></tr></tbody></table>
+  <label class="code-label" for="entry24">自分のコード（下書き）</label><textarea id="entry24" rows="6" data-entry="24" spellcheck="false" placeholder="Sub Q24()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Sheets(&quot;転記元&quot;)で取得元、Sheets(&quot;シート操作&quot;)で転記先を明確に指定。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q24()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D31&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B31&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;E31&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C31&quot;).Value
+End Sub</code></pre><button class="copy" data-copy="model24">コードをコピー</button><textarea hidden id="model24">Sub Q24()
+    Sheets(&quot;シート操作&quot;).Range(&quot;D31&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B31&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;E31&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C31&quot;).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q24()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;D31&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B31&quot;).Value</td><td>転記元のB31から郵便番号を取得し、シート操作のD31に書き込む。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;E31&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C31&quot;).Value</td><td>転記元のC31から住所を取得し、シート操作のE31に書き込む。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q25" data-section="2" data-search="別シート上で金額計算 転記元!B39からシート操作!B39へ単価を転記。転記元!C39からシート操作!C39へ数量を転記。シート操作!D39に単価×数量の数式を入力。Sheetsで両シートを指定すること。" style="--accent:#AD6B20">
+  <div class="topline"><span class="num">Q25</span><span class="tag">標準 / シート操作</span><label class="done"><input type="checkbox" data-done="25"> 完了</label></div>
+  <h2>別シート上で金額計算</h2><p class="task">転記元!B39からシート操作!B39へ単価を転記。転記元!C39からシート操作!C39へ数量を転記。シート操作!D39に単価×数量の数式を入力。Sheetsで両シートを指定すること。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B39</td><td>単価</td><td>800</td><td class="after">変更なし</td></tr><tr><td>シート操作!B39</td><td>単価</td><td>（空欄）</td><td class="after">800</td></tr><tr><td>転記元!C39</td><td>数量</td><td>9</td><td class="after">変更なし</td></tr><tr><td>シート操作!C39</td><td>数量</td><td>（空欄）</td><td class="after">9</td></tr><tr><td>シート操作!D39</td><td>金額</td><td>（空欄）</td><td class="after">7200／数式 =B39*C39</td></tr></tbody></table>
+  <label class="code-label" for="entry25">自分のコード（下書き）</label><textarea id="entry25" rows="7" data-entry="25" spellcheck="false" placeholder="Sub Q25()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Sheets(&quot;転記元&quot;)で取得元、Sheets(&quot;シート操作&quot;)で転記先を明確に指定。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q25()
+    Sheets(&quot;シート操作&quot;).Range(&quot;B39&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B39&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;C39&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C39&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;D39&quot;).Formula = &quot;=B39*C39&quot;
+End Sub</code></pre><button class="copy" data-copy="model25">コードをコピー</button><textarea hidden id="model25">Sub Q25()
+    Sheets(&quot;シート操作&quot;).Range(&quot;B39&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B39&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;C39&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C39&quot;).Value
+    Sheets(&quot;シート操作&quot;).Range(&quot;D39&quot;).Formula = &quot;=B39*C39&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q25()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;B39&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;B39&quot;).Value</td><td>転記元のB39から単価を取得し、シート操作のB39に書き込む。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;C39&quot;).Value = Sheets(&quot;転記元&quot;).Range(&quot;C39&quot;).Value</td><td>転記元のC39から数量を取得し、シート操作のC39に書き込む。</td></tr><tr><td class="mono">Sheets(&quot;シート操作&quot;).Range(&quot;D39&quot;).Formula = &quot;=B39*C39&quot;</td><td>D39の数式として&quot;=B39*C39&quot;を設定する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q26" data-section="3" data-search="文字列変数 担当者を格納する変数staffName（String型）を宣言し、B7の値を代入してからD7に出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q26</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="26"> 完了</label></div>
+  <h2>文字列変数</h2><p class="task">担当者を格納する変数staffName（String型）を宣言し、B7の値を代入してからD7に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B7</td><td>担当者</td><td>田中</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D7</td><td>出力</td><td>（空欄）</td><td class="after">田中</td></tr></tbody></table>
+  <label class="code-label" for="entry26">自分のコード（下書き）</label><textarea id="entry26" rows="7" data-entry="26" spellcheck="false" placeholder="Sub Q26()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Dimで変数を用意し、右辺のセルから値を受け取る。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q26()
+    Dim staffName As String
+    staffName = Range(&quot;B7&quot;).Value
+    Range(&quot;D7&quot;).Value = staffName
+End Sub</code></pre><button class="copy" data-copy="model26">コードをコピー</button><textarea hidden id="model26">Sub Q26()
+    Dim staffName As String
+    staffName = Range(&quot;B7&quot;).Value
+    Range(&quot;D7&quot;).Value = staffName
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q26()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim staffName As String</td><td>staffNameという変数をString型で宣言する。文字列用。</td></tr><tr><td class="mono">staffName = Range(&quot;B7&quot;).Value</td><td>B7から担当者を取得してstaffNameに格納する。</td></tr><tr><td class="mono">Range(&quot;D7&quot;).Value = staffName</td><td>staffNameの値をD7（出力）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q27" data-section="3" data-search="整数変数 在庫数を格納する変数stockCount（Long型）を宣言し、B15の値を代入してからD15に出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q27</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="27"> 完了</label></div>
+  <h2>整数変数</h2><p class="task">在庫数を格納する変数stockCount（Long型）を宣言し、B15の値を代入してからD15に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B15</td><td>在庫数</td><td>125</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D15</td><td>出力</td><td>（空欄）</td><td class="after">125</td></tr></tbody></table>
+  <label class="code-label" for="entry27">自分のコード（下書き）</label><textarea id="entry27" rows="7" data-entry="27" spellcheck="false" placeholder="Sub Q27()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Dimで変数を用意し、右辺のセルから値を受け取る。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q27()
+    Dim stockCount As Long
+    stockCount = Range(&quot;B15&quot;).Value
+    Range(&quot;D15&quot;).Value = stockCount
+End Sub</code></pre><button class="copy" data-copy="model27">コードをコピー</button><textarea hidden id="model27">Sub Q27()
+    Dim stockCount As Long
+    stockCount = Range(&quot;B15&quot;).Value
+    Range(&quot;D15&quot;).Value = stockCount
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q27()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim stockCount As Long</td><td>stockCountという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">stockCount = Range(&quot;B15&quot;).Value</td><td>B15から在庫数を取得してstockCountに格納する。</td></tr><tr><td class="mono">Range(&quot;D15&quot;).Value = stockCount</td><td>stockCountの値をD15（出力）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q28" data-section="3" data-search="小数変数 勤務時間を格納する変数workHours（Double型）を宣言し、B23の値を代入してからD23に出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q28</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="28"> 完了</label></div>
+  <h2>小数変数</h2><p class="task">勤務時間を格納する変数workHours（Double型）を宣言し、B23の値を代入してからD23に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B23</td><td>勤務時間</td><td>7.5</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D23</td><td>出力</td><td>（空欄）</td><td class="after">7.5</td></tr></tbody></table>
+  <label class="code-label" for="entry28">自分のコード（下書き）</label><textarea id="entry28" rows="7" data-entry="28" spellcheck="false" placeholder="Sub Q28()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Dimで変数を用意し、右辺のセルから値を受け取る。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q28()
+    Dim workHours As Double
+    workHours = Range(&quot;B23&quot;).Value
+    Range(&quot;D23&quot;).Value = workHours
+End Sub</code></pre><button class="copy" data-copy="model28">コードをコピー</button><textarea hidden id="model28">Sub Q28()
+    Dim workHours As Double
+    workHours = Range(&quot;B23&quot;).Value
+    Range(&quot;D23&quot;).Value = workHours
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q28()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim workHours As Double</td><td>workHoursという変数をDouble型で宣言する。小数を含む数値用。</td></tr><tr><td class="mono">workHours = Range(&quot;B23&quot;).Value</td><td>B23から勤務時間を取得してworkHoursに格納する。</td></tr><tr><td class="mono">Range(&quot;D23&quot;).Value = workHours</td><td>workHoursの値をD23（出力）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q29" data-section="3" data-search="金額変数 単価を格納する変数unitPrice（Currency型）を宣言し、B31の値を代入してからD31に出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q29</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="29"> 完了</label></div>
+  <h2>金額変数</h2><p class="task">単価を格納する変数unitPrice（Currency型）を宣言し、B31の値を代入してからD31に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B31</td><td>単価</td><td>3200</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D31</td><td>出力</td><td>（空欄）</td><td class="after">3200</td></tr></tbody></table>
+  <label class="code-label" for="entry29">自分のコード（下書き）</label><textarea id="entry29" rows="7" data-entry="29" spellcheck="false" placeholder="Sub Q29()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Dimで変数を用意し、右辺のセルから値を受け取る。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q29()
+    Dim unitPrice As Currency
+    unitPrice = Range(&quot;B31&quot;).Value
+    Range(&quot;D31&quot;).Value = unitPrice
+End Sub</code></pre><button class="copy" data-copy="model29">コードをコピー</button><textarea hidden id="model29">Sub Q29()
+    Dim unitPrice As Currency
+    unitPrice = Range(&quot;B31&quot;).Value
+    Range(&quot;D31&quot;).Value = unitPrice
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q29()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim unitPrice As Currency</td><td>unitPriceという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">unitPrice = Range(&quot;B31&quot;).Value</td><td>B31から単価を取得してunitPriceに格納する。</td></tr><tr><td class="mono">Range(&quot;D31&quot;).Value = unitPrice</td><td>unitPriceの値をD31（出力）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q30" data-section="3" data-search="商品代金 単価（B39）・数量（C39）を適切な型の変数に格納し、商品代金を変数で計算してF39に出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q30</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="30"> 完了</label></div>
+  <h2>商品代金</h2><p class="task">単価（B39）・数量（C39）を適切な型の変数に格納し、商品代金を変数で計算してF39に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B39</td><td>単価</td><td>650</td><td class="after">変更なし</td></tr><tr><td>変数と定数!C39</td><td>数量</td><td>8</td><td class="after">変更なし</td></tr><tr><td>変数と定数!F39</td><td>商品代金</td><td>（空欄）</td><td class="after">5200</td></tr></tbody></table>
+  <label class="code-label" for="entry30">自分のコード（下書き）</label><textarea id="entry30" rows="11" data-entry="30" spellcheck="false" placeholder="Sub Q30()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>各項目を変数に入れてから演算。結果も変数に格納する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q30()
+    Dim price As Currency
+    Dim qty As Long
+    Dim amount As Currency
+    price = Range(&quot;B39&quot;).Value
+    qty = Range(&quot;C39&quot;).Value
+    amount = price * qty
+    Range(&quot;F39&quot;).Value = amount
+End Sub</code></pre><button class="copy" data-copy="model30">コードをコピー</button><textarea hidden id="model30">Sub Q30()
+    Dim price As Currency
+    Dim qty As Long
+    Dim amount As Currency
+    price = Range(&quot;B39&quot;).Value
+    qty = Range(&quot;C39&quot;).Value
+    amount = price * qty
+    Range(&quot;F39&quot;).Value = amount
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q30()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim price As Currency</td><td>priceという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim qty As Long</td><td>qtyという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim amount As Currency</td><td>amountという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">price = Range(&quot;B39&quot;).Value</td><td>単価を取得してpriceに代入する。</td></tr><tr><td class="mono">qty = Range(&quot;C39&quot;).Value</td><td>数量を取得してqtyに代入する。</td></tr><tr><td class="mono">amount = price * qty</td><td>price * qty を計算し、結果をamountに格納する。</td></tr><tr><td class="mono">Range(&quot;F39&quot;).Value = amount</td><td>amountの値をF39（商品代金）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q31" data-section="3" data-search="支給額 時給（B47）・時間（C47）を適切な型の変数に格納し、支給額を変数で計算してF47に出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q31</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="31"> 完了</label></div>
+  <h2>支給額</h2><p class="task">時給（B47）・時間（C47）を適切な型の変数に格納し、支給額を変数で計算してF47に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B47</td><td>時給</td><td>1200</td><td class="after">変更なし</td></tr><tr><td>変数と定数!C47</td><td>時間</td><td>7.5</td><td class="after">変更なし</td></tr><tr><td>変数と定数!F47</td><td>支給額</td><td>（空欄）</td><td class="after">9000</td></tr></tbody></table>
+  <label class="code-label" for="entry31">自分のコード（下書き）</label><textarea id="entry31" rows="11" data-entry="31" spellcheck="false" placeholder="Sub Q31()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>各項目を変数に入れてから演算。結果も変数に格納する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q31()
+    Dim hourly As Currency
+    Dim hours As Double
+    Dim pay As Currency
+    hourly = Range(&quot;B47&quot;).Value
+    hours = Range(&quot;C47&quot;).Value
+    pay = hourly * hours
+    Range(&quot;F47&quot;).Value = pay
+End Sub</code></pre><button class="copy" data-copy="model31">コードをコピー</button><textarea hidden id="model31">Sub Q31()
+    Dim hourly As Currency
+    Dim hours As Double
+    Dim pay As Currency
+    hourly = Range(&quot;B47&quot;).Value
+    hours = Range(&quot;C47&quot;).Value
+    pay = hourly * hours
+    Range(&quot;F47&quot;).Value = pay
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q31()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim hourly As Currency</td><td>hourlyという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim hours As Double</td><td>hoursという変数をDouble型で宣言する。小数を含む数値用。</td></tr><tr><td class="mono">Dim pay As Currency</td><td>payという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">hourly = Range(&quot;B47&quot;).Value</td><td>時給を取得してhourlyに代入する。</td></tr><tr><td class="mono">hours = Range(&quot;C47&quot;).Value</td><td>時間を取得してhoursに代入する。</td></tr><tr><td class="mono">pay = hourly * hours</td><td>hourly * hours を計算し、結果をpayに格納する。</td></tr><tr><td class="mono">Range(&quot;F47&quot;).Value = pay</td><td>payの値をF47（支給額）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q32" data-section="3" data-search="在庫増減 現在庫（B55）・入庫数（C55）・出庫数（D55）を適切な型の変数に格納し、在庫増減を変数で計算してF55に出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q32</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="32"> 完了</label></div>
+  <h2>在庫増減</h2><p class="task">現在庫（B55）・入庫数（C55）・出庫数（D55）を適切な型の変数に格納し、在庫増減を変数で計算してF55に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B55</td><td>現在庫</td><td>40</td><td class="after">変更なし</td></tr><tr><td>変数と定数!C55</td><td>入庫数</td><td>15</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D55</td><td>出庫数</td><td>12</td><td class="after">変更なし</td></tr><tr><td>変数と定数!F55</td><td>在庫増減</td><td>（空欄）</td><td class="after">43</td></tr></tbody></table>
+  <label class="code-label" for="entry32">自分のコード（下書き）</label><textarea id="entry32" rows="13" data-entry="32" spellcheck="false" placeholder="Sub Q32()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>各項目を変数に入れてから演算。結果も変数に格納する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q32()
+    Dim opening As Long
+    Dim incoming As Long
+    Dim outgoing As Long
+    Dim stock As Long
+    opening = Range(&quot;B55&quot;).Value
+    incoming = Range(&quot;C55&quot;).Value
+    outgoing = Range(&quot;D55&quot;).Value
+    stock = opening + incoming - outgoing
+    Range(&quot;F55&quot;).Value = stock
+End Sub</code></pre><button class="copy" data-copy="model32">コードをコピー</button><textarea hidden id="model32">Sub Q32()
+    Dim opening As Long
+    Dim incoming As Long
+    Dim outgoing As Long
+    Dim stock As Long
+    opening = Range(&quot;B55&quot;).Value
+    incoming = Range(&quot;C55&quot;).Value
+    outgoing = Range(&quot;D55&quot;).Value
+    stock = opening + incoming - outgoing
+    Range(&quot;F55&quot;).Value = stock
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q32()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim opening As Long</td><td>openingという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim incoming As Long</td><td>incomingという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim outgoing As Long</td><td>outgoingという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim stock As Long</td><td>stockという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">opening = Range(&quot;B55&quot;).Value</td><td>現在庫を取得してopeningに代入する。</td></tr><tr><td class="mono">incoming = Range(&quot;C55&quot;).Value</td><td>入庫数を取得してincomingに代入する。</td></tr><tr><td class="mono">outgoing = Range(&quot;D55&quot;).Value</td><td>出庫数を取得してoutgoingに代入する。</td></tr><tr><td class="mono">stock = opening + incoming - outgoing</td><td>opening + incoming - outgoing を計算し、結果をstockに格納する。</td></tr><tr><td class="mono">Range(&quot;F55&quot;).Value = stock</td><td>stockの値をF55（在庫増減）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q33" data-section="3" data-search="消費税額 B63の税抜金額を変数に格納し、定数TAX_RATE（Double型、値0.1）を使って消費税額を求め、D63へ出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q33</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="33"> 完了</label></div>
+  <h2>消費税額</h2><p class="task">B63の税抜金額を変数に格納し、定数TAX_RATE（Double型、値0.1）を使って消費税額を求め、D63へ出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B63</td><td>税抜金額</td><td>12000</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D63</td><td>消費税額</td><td>（空欄）</td><td class="after">1200</td></tr></tbody></table>
+  <label class="code-label" for="entry33">自分のコード（下書き）</label><textarea id="entry33" rows="10" data-entry="33" spellcheck="false" placeholder="Sub Q33()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>変わらない数値はConstで宣言。入力値は変数で受け取る。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q33()
+    Dim baseAmount As Currency
+    Const TAX_RATE As Double = 0.1
+    Dim result As Currency
+    baseAmount = Range(&quot;B63&quot;).Value
+    result = baseAmount * TAX_RATE
+    Range(&quot;D63&quot;).Value = result
+End Sub</code></pre><button class="copy" data-copy="model33">コードをコピー</button><textarea hidden id="model33">Sub Q33()
+    Dim baseAmount As Currency
+    Const TAX_RATE As Double = 0.1
+    Dim result As Currency
+    baseAmount = Range(&quot;B63&quot;).Value
+    result = baseAmount * TAX_RATE
+    Range(&quot;D63&quot;).Value = result
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q33()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim baseAmount As Currency</td><td>baseAmountという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Const TAX_RATE As Double = 0.1</td><td>TAX_RATEをDouble型の定数として宣言し、0.1に固定する。</td></tr><tr><td class="mono">Dim result As Currency</td><td>resultという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">baseAmount = Range(&quot;B63&quot;).Value</td><td>B63の値をbaseAmountへ格納する。</td></tr><tr><td class="mono">result = baseAmount * TAX_RATE</td><td>定数を使って消費税額を計算する。</td></tr><tr><td class="mono">Range(&quot;D63&quot;).Value = result</td><td>resultの値をD63（消費税額）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q34" data-section="3" data-search="割引後金額 B71の定価を変数に格納し、定数DISCOUNT_RATE（Double型、値0.15）を使って割引後金額を求め、D71へ出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q34</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="34"> 完了</label></div>
+  <h2>割引後金額</h2><p class="task">B71の定価を変数に格納し、定数DISCOUNT_RATE（Double型、値0.15）を使って割引後金額を求め、D71へ出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B71</td><td>定価</td><td>8000</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D71</td><td>割引後金額</td><td>（空欄）</td><td class="after">6800</td></tr></tbody></table>
+  <label class="code-label" for="entry34">自分のコード（下書き）</label><textarea id="entry34" rows="10" data-entry="34" spellcheck="false" placeholder="Sub Q34()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>変わらない数値はConstで宣言。入力値は変数で受け取る。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q34()
+    Dim baseAmount As Currency
+    Const DISCOUNT_RATE As Double = 0.15
+    Dim result As Currency
+    baseAmount = Range(&quot;B71&quot;).Value
+    result = baseAmount * (1 - DISCOUNT_RATE)
+    Range(&quot;D71&quot;).Value = result
+End Sub</code></pre><button class="copy" data-copy="model34">コードをコピー</button><textarea hidden id="model34">Sub Q34()
+    Dim baseAmount As Currency
+    Const DISCOUNT_RATE As Double = 0.15
+    Dim result As Currency
+    baseAmount = Range(&quot;B71&quot;).Value
+    result = baseAmount * (1 - DISCOUNT_RATE)
+    Range(&quot;D71&quot;).Value = result
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q34()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim baseAmount As Currency</td><td>baseAmountという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Const DISCOUNT_RATE As Double = 0.15</td><td>DISCOUNT_RATEをDouble型の定数として宣言し、0.15に固定する。</td></tr><tr><td class="mono">Dim result As Currency</td><td>resultという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">baseAmount = Range(&quot;B71&quot;).Value</td><td>B71の値をbaseAmountへ格納する。</td></tr><tr><td class="mono">result = baseAmount * (1 - DISCOUNT_RATE)</td><td>定数を使って割引後金額を計算する。</td></tr><tr><td class="mono">Range(&quot;D71&quot;).Value = result</td><td>resultの値をD71（割引後金額）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q35" data-section="3" data-search="箱単位の個数 B79の箱数を変数に格納し、定数ITEMS_PER_BOX（Long型、値24）を使って箱単位の個数を求め、D79へ出力する。" style="--accent:#7357A3">
+  <div class="topline"><span class="num">Q35</span><span class="tag">標準 / 変数と定数</span><label class="done"><input type="checkbox" data-done="35"> 完了</label></div>
+  <h2>箱単位の個数</h2><p class="task">B79の箱数を変数に格納し、定数ITEMS_PER_BOX（Long型、値24）を使って箱単位の個数を求め、D79へ出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>変数と定数!B79</td><td>箱数</td><td>7</td><td class="after">変更なし</td></tr><tr><td>変数と定数!D79</td><td>箱単位の個数</td><td>（空欄）</td><td class="after">168</td></tr></tbody></table>
+  <label class="code-label" for="entry35">自分のコード（下書き）</label><textarea id="entry35" rows="10" data-entry="35" spellcheck="false" placeholder="Sub Q35()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>変わらない数値はConstで宣言。入力値は変数で受け取る。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q35()
+    Dim baseAmount As Long
+    Const ITEMS_PER_BOX As Long = 24
+    Dim result As Long
+    baseAmount = Range(&quot;B79&quot;).Value
+    result = baseAmount * ITEMS_PER_BOX
+    Range(&quot;D79&quot;).Value = result
+End Sub</code></pre><button class="copy" data-copy="model35">コードをコピー</button><textarea hidden id="model35">Sub Q35()
+    Dim baseAmount As Long
+    Const ITEMS_PER_BOX As Long = 24
+    Dim result As Long
+    baseAmount = Range(&quot;B79&quot;).Value
+    result = baseAmount * ITEMS_PER_BOX
+    Range(&quot;D79&quot;).Value = result
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q35()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim baseAmount As Long</td><td>baseAmountという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Const ITEMS_PER_BOX As Long = 24</td><td>ITEMS_PER_BOXをLong型の定数として宣言し、24に固定する。</td></tr><tr><td class="mono">Dim result As Long</td><td>resultという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">baseAmount = Range(&quot;B79&quot;).Value</td><td>B79の値をbaseAmountへ格納する。</td></tr><tr><td class="mono">result = baseAmount * ITEMS_PER_BOX</td><td>定数を使って箱単位の個数を計算する。</td></tr><tr><td class="mono">Range(&quot;D79&quot;).Value = result</td><td>resultの値をD79（箱単位の個数）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q36" data-section="4" data-search="下へ移動 D7を基準に、行方向に+1、列方向に+0移動した位置へ&quot;受付&quot;を入力する。Offsetを使用する。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q36</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="36"> 完了</label></div>
+  <h2>下へ移動</h2><p class="task">D7を基準に、行方向に+1、列方向に+0移動した位置へ&quot;受付&quot;を入力する。Offsetを使用する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D7</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!D8</td><td>—</td><td>（空欄）</td><td class="after">受付</td></tr></tbody></table>
+  <label class="code-label" for="entry36">自分のコード（下書き）</label><textarea id="entry36" rows="5" data-entry="36" spellcheck="false" placeholder="Sub Q36()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offset(行の移動数, 列の移動数)。下・右が正、上・左が負。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q36()
+    Range(&quot;D7&quot;).Offset(1, 0).Value = &quot;受付&quot;
+End Sub</code></pre><button class="copy" data-copy="model36">コードをコピー</button><textarea hidden id="model36">Sub Q36()
+    Range(&quot;D7&quot;).Offset(1, 0).Value = &quot;受付&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q36()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D7&quot;).Offset(1, 0).Value = &quot;受付&quot;</td><td>D7から行+1・列+0移動したD8に値を入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q37" data-section="4" data-search="右へ移動 D15を基準に、行方向に+0、列方向に+2移動した位置へ&quot;登録&quot;を入力する。Offsetを使用する。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q37</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="37"> 完了</label></div>
+  <h2>右へ移動</h2><p class="task">D15を基準に、行方向に+0、列方向に+2移動した位置へ&quot;登録&quot;を入力する。Offsetを使用する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D15</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!F15</td><td>—</td><td>（空欄）</td><td class="after">登録</td></tr></tbody></table>
+  <label class="code-label" for="entry37">自分のコード（下書き）</label><textarea id="entry37" rows="5" data-entry="37" spellcheck="false" placeholder="Sub Q37()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offset(行の移動数, 列の移動数)。下・右が正、上・左が負。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q37()
+    Range(&quot;D15&quot;).Offset(0, 2).Value = &quot;登録&quot;
+End Sub</code></pre><button class="copy" data-copy="model37">コードをコピー</button><textarea hidden id="model37">Sub Q37()
+    Range(&quot;D15&quot;).Offset(0, 2).Value = &quot;登録&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q37()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D15&quot;).Offset(0, 2).Value = &quot;登録&quot;</td><td>D15から行+0・列+2移動したF15に値を入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q38" data-section="4" data-search="左へ移動 D23を基準に、行方向に+0、列方向に-1移動した位置へ&quot;確認&quot;を入力する。Offsetを使用する。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q38</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="38"> 完了</label></div>
+  <h2>左へ移動</h2><p class="task">D23を基準に、行方向に+0、列方向に-1移動した位置へ&quot;確認&quot;を入力する。Offsetを使用する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D23</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!C23</td><td>—</td><td>（空欄）</td><td class="after">確認</td></tr></tbody></table>
+  <label class="code-label" for="entry38">自分のコード（下書き）</label><textarea id="entry38" rows="5" data-entry="38" spellcheck="false" placeholder="Sub Q38()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offset(行の移動数, 列の移動数)。下・右が正、上・左が負。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q38()
+    Range(&quot;D23&quot;).Offset(0, -1).Value = &quot;確認&quot;
+End Sub</code></pre><button class="copy" data-copy="model38">コードをコピー</button><textarea hidden id="model38">Sub Q38()
+    Range(&quot;D23&quot;).Offset(0, -1).Value = &quot;確認&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q38()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D23&quot;).Offset(0, -1).Value = &quot;確認&quot;</td><td>D23から行+0・列-1移動したC23に値を入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q39" data-section="4" data-search="上へ移動 D31を基準に、行方向に-1、列方向に+0移動した位置へ&quot;保留&quot;を入力する。Offsetを使用する。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q39</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="39"> 完了</label></div>
+  <h2>上へ移動</h2><p class="task">D31を基準に、行方向に-1、列方向に+0移動した位置へ&quot;保留&quot;を入力する。Offsetを使用する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D31</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!D30</td><td>—</td><td>（空欄）</td><td class="after">保留</td></tr></tbody></table>
+  <label class="code-label" for="entry39">自分のコード（下書き）</label><textarea id="entry39" rows="5" data-entry="39" spellcheck="false" placeholder="Sub Q39()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offset(行の移動数, 列の移動数)。下・右が正、上・左が負。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q39()
+    Range(&quot;D31&quot;).Offset(-1, 0).Value = &quot;保留&quot;
+End Sub</code></pre><button class="copy" data-copy="model39">コードをコピー</button><textarea hidden id="model39">Sub Q39()
+    Range(&quot;D31&quot;).Offset(-1, 0).Value = &quot;保留&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q39()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D31&quot;).Offset(-1, 0).Value = &quot;保留&quot;</td><td>D31から行-1・列+0移動したD30に値を入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q40" data-section="4" data-search="斜め右下 D39を基準に、行方向に+2、列方向に+1移動した位置へ500を入力する。Offsetを使用する。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q40</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="40"> 完了</label></div>
+  <h2>斜め右下</h2><p class="task">D39を基準に、行方向に+2、列方向に+1移動した位置へ500を入力する。Offsetを使用する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D39</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!E41</td><td>—</td><td>（空欄）</td><td class="after">500</td></tr></tbody></table>
+  <label class="code-label" for="entry40">自分のコード（下書き）</label><textarea id="entry40" rows="5" data-entry="40" spellcheck="false" placeholder="Sub Q40()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offset(行の移動数, 列の移動数)。下・右が正、上・左が負。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q40()
+    Range(&quot;D39&quot;).Offset(2, 1).Value = 500
+End Sub</code></pre><button class="copy" data-copy="model40">コードをコピー</button><textarea hidden id="model40">Sub Q40()
+    Range(&quot;D39&quot;).Offset(2, 1).Value = 500
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q40()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D39&quot;).Offset(2, 1).Value = 500</td><td>D39から行+2・列+1移動したE41に値を入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q41" data-section="4" data-search="斜め左上 D47を基準に、行方向に-2、列方向に-1移動した位置へ&quot;完了&quot;を入力する。Offsetを使用する。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q41</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="41"> 完了</label></div>
+  <h2>斜め左上</h2><p class="task">D47を基準に、行方向に-2、列方向に-1移動した位置へ&quot;完了&quot;を入力する。Offsetを使用する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D47</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!C45</td><td>—</td><td>（空欄）</td><td class="after">完了</td></tr></tbody></table>
+  <label class="code-label" for="entry41">自分のコード（下書き）</label><textarea id="entry41" rows="5" data-entry="41" spellcheck="false" placeholder="Sub Q41()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offset(行の移動数, 列の移動数)。下・右が正、上・左が負。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q41()
+    Range(&quot;D47&quot;).Offset(-2, -1).Value = &quot;完了&quot;
+End Sub</code></pre><button class="copy" data-copy="model41">コードをコピー</button><textarea hidden id="model41">Sub Q41()
+    Range(&quot;D47&quot;).Offset(-2, -1).Value = &quot;完了&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q41()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;D47&quot;).Offset(-2, -1).Value = &quot;完了&quot;</td><td>D47から行-2・列-1移動したC45に値を入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q42" data-section="4" data-search="右隣の単価を取得 D55を基準に行+0・列+1先のセルのValueを取得し、F55へ入力する。Offsetを使う。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q42</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="42"> 完了</label></div>
+  <h2>右隣の単価を取得</h2><p class="task">D55を基準に行+0・列+1先のセルのValueを取得し、F55へ入力する。Offsetを使う。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D55</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!E55</td><td>—</td><td>450</td><td class="after">変更なし</td></tr><tr><td>Offset!F55</td><td>取得結果</td><td>（空欄）</td><td class="after">450</td></tr></tbody></table>
+  <label class="code-label" for="entry42">自分のコード（下書き）</label><textarea id="entry42" rows="5" data-entry="42" spellcheck="false" placeholder="Sub Q42()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offsetで取得元を指定し、ValueまたはTextを読む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q42()
+    Range(&quot;F55&quot;).Value = Range(&quot;D55&quot;).Offset(0, 1).Value
+End Sub</code></pre><button class="copy" data-copy="model42">コードをコピー</button><textarea hidden id="model42">Sub Q42()
+    Range(&quot;F55&quot;).Value = Range(&quot;D55&quot;).Offset(0, 1).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q42()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;F55&quot;).Value = Range(&quot;D55&quot;).Offset(0, 1).Value</td><td>D55から移動したE55のValueを取得し、F55に書き込む。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q43" data-section="4" data-search="下の表示金額を取得 D63を基準に行+1・列+0先のセルのTextを取得し、F63へ入力する。Offsetを使う。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q43</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="43"> 完了</label></div>
+  <h2>下の表示金額を取得</h2><p class="task">D63を基準に行+1・列+0先のセルのTextを取得し、F63へ入力する。Offsetを使う。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D63</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!D64</td><td>—</td><td>2,750円（値：2750）</td><td class="after">変更なし</td></tr><tr><td>Offset!F63</td><td>取得結果</td><td>（空欄）</td><td class="after">2,750円</td></tr></tbody></table>
+  <label class="code-label" for="entry43">自分のコード（下書き）</label><textarea id="entry43" rows="5" data-entry="43" spellcheck="false" placeholder="Sub Q43()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offsetで取得元を指定し、ValueまたはTextを読む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q43()
+    Range(&quot;F63&quot;).Value = Range(&quot;D63&quot;).Offset(1, 0).Text
+End Sub</code></pre><button class="copy" data-copy="model43">コードをコピー</button><textarea hidden id="model43">Sub Q43()
+    Range(&quot;F63&quot;).Value = Range(&quot;D63&quot;).Offset(1, 0).Text
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q43()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;F63&quot;).Value = Range(&quot;D63&quot;).Offset(1, 0).Text</td><td>D63から移動したD64のTextを取得し、F63に書き込む。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q44" data-section="4" data-search="左隣の数量を取得 D71を基準に行+0・列-1先のセルのValueを取得し、F71へ入力する。Offsetを使う。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q44</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="44"> 完了</label></div>
+  <h2>左隣の数量を取得</h2><p class="task">D71を基準に行+0・列-1先のセルのValueを取得し、F71へ入力する。Offsetを使う。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!D71</td><td>—</td><td>基準</td><td class="after">変更なし</td></tr><tr><td>Offset!C71</td><td>—</td><td>16</td><td class="after">変更なし</td></tr><tr><td>Offset!F71</td><td>取得結果</td><td>（空欄）</td><td class="after">16</td></tr></tbody></table>
+  <label class="code-label" for="entry44">自分のコード（下書き）</label><textarea id="entry44" rows="5" data-entry="44" spellcheck="false" placeholder="Sub Q44()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Offsetで取得元を指定し、ValueまたはTextを読む。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q44()
+    Range(&quot;F71&quot;).Value = Range(&quot;D71&quot;).Offset(0, -1).Value
+End Sub</code></pre><button class="copy" data-copy="model44">コードをコピー</button><textarea hidden id="model44">Sub Q44()
+    Range(&quot;F71&quot;).Value = Range(&quot;D71&quot;).Offset(0, -1).Value
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q44()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;F71&quot;).Value = Range(&quot;D71&quot;).Offset(0, -1).Value</td><td>D71から移動したC71のValueを取得し、F71に書き込む。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q45" data-section="4" data-search="基準セルから金額の数式を設定 B79（単価）を基準に2列右のセルへ、単価×数量の数式をOffsetとFormulaで設定する。" style="--accent:#B45D28">
+  <div class="topline"><span class="num">Q45</span><span class="tag">標準 / Offset</span><label class="done"><input type="checkbox" data-done="45"> 完了</label></div>
+  <h2>基準セルから金額の数式を設定</h2><p class="task">B79（単価）を基準に2列右のセルへ、単価×数量の数式をOffsetとFormulaで設定する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>Offset!B79</td><td>単価</td><td>320</td><td class="after">変更なし</td></tr><tr><td>Offset!C79</td><td>数量</td><td>5</td><td class="after">変更なし</td></tr><tr><td>Offset!D79</td><td>金額</td><td>（空欄）</td><td class="after">1600／数式 =B79*C79</td></tr></tbody></table>
+  <label class="code-label" for="entry45">自分のコード（下書き）</label><textarea id="entry45" rows="5" data-entry="45" spellcheck="false" placeholder="Sub Q45()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>基準の右隣が数量、2列右が金額欄。Formulaの文字列内の参照先を確認する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q45()
+    Range(&quot;B79&quot;).Offset(0, 2).Formula = &quot;=B79*C79&quot;
+End Sub</code></pre><button class="copy" data-copy="model45">コードをコピー</button><textarea hidden id="model45">Sub Q45()
+    Range(&quot;B79&quot;).Offset(0, 2).Formula = &quot;=B79*C79&quot;
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q45()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Range(&quot;B79&quot;).Offset(0, 2).Formula = &quot;=B79*C79&quot;</td><td>B79から右へ2列のD79に=B79*C79を入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q46" data-section="5" data-search="ローカル変数の宣言 プロシージャQ46の内部で変数をString型で宣言し、「受付済」を代入してスコープ!B7に出力する。ローカル変数にする。" style="--accent:#467E91">
+  <div class="topline"><span class="num">Q46</span><span class="tag">応用 / スコープ</span><label class="done"><input type="checkbox" data-done="46"> 完了</label></div>
+  <h2>ローカル変数の宣言</h2><p class="task">プロシージャQ46の内部で変数をString型で宣言し、「受付済」を代入してスコープ!B7に出力する。ローカル変数にする。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>スコープ!B7</td><td>結果</td><td>（空欄）</td><td class="after">受付済</td></tr></tbody></table>
+  <label class="code-label" for="entry46">自分のコード（下書き）</label><textarea id="entry46" rows="7" data-entry="46" spellcheck="false" placeholder="Sub Q46()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Subの内部はローカル。宣言セクションのDimは同一モジュール内、Publicは別の標準モジュールからも参照可能。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q46()
+    Dim localValue As String
+    localValue = &quot;受付済&quot;
+    Sheets(&quot;スコープ&quot;).Range(&quot;B7&quot;).Value = localValue
+End Sub</code></pre><button class="copy" data-copy="model46">コードをコピー</button><textarea hidden id="model46">Sub Q46()
+    Dim localValue As String
+    localValue = &quot;受付済&quot;
+    Sheets(&quot;スコープ&quot;).Range(&quot;B7&quot;).Value = localValue
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q46()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim localValue As String</td><td>localValueという変数をString型で宣言する。文字列用。</td></tr><tr><td class="mono">localValue = &quot;受付済&quot;</td><td>ローカル変数に文字列を格納する。</td></tr><tr><td class="mono">Sheets(&quot;スコープ&quot;).Range(&quot;B7&quot;).Value = localValue</td><td>localValueの値をB7（結果）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q47" data-section="5" data-search="プロシージャごとの同名変数 同じ標準モジュールにQ47AとQ47Bを作成。それぞれ内部で同じ名前のLong型変数を宣言し、Aでは15、Bでは30を代入してスコープ!B15とD15に出力する。" style="--accent:#467E91">
+  <div class="topline"><span class="num">Q47</span><span class="tag">応用 / スコープ</span><label class="done"><input type="checkbox" data-done="47"> 完了</label></div>
+  <h2>プロシージャごとの同名変数</h2><p class="task">同じ標準モジュールにQ47AとQ47Bを作成。それぞれ内部で同じ名前のLong型変数を宣言し、Aでは15、Bでは30を代入してスコープ!B15とD15に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>スコープ!B15</td><td>結果A</td><td>（空欄）</td><td class="after">15</td></tr><tr><td>スコープ!D15</td><td>結果B</td><td>（空欄）</td><td class="after">30</td></tr></tbody></table>
+  <label class="code-label" for="entry47">自分のコード（下書き）</label><textarea id="entry47" rows="12" data-entry="47" spellcheck="false" placeholder="Sub Q47()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Subの内部はローカル。宣言セクションのDimは同一モジュール内、Publicは別の標準モジュールからも参照可能。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q47A()
+    Dim localValue As Long
+    localValue = 15
+    Sheets(&quot;スコープ&quot;).Range(&quot;B15&quot;).Value = localValue
+End Sub
+Sub Q47B()
+    Dim localValue As Long
+    localValue = 30
+    Sheets(&quot;スコープ&quot;).Range(&quot;D15&quot;).Value = localValue
+End Sub</code></pre><button class="copy" data-copy="model47">コードをコピー</button><textarea hidden id="model47">Sub Q47A()
+    Dim localValue As Long
+    localValue = 15
+    Sheets(&quot;スコープ&quot;).Range(&quot;B15&quot;).Value = localValue
+End Sub
+Sub Q47B()
+    Dim localValue As Long
+    localValue = 30
+    Sheets(&quot;スコープ&quot;).Range(&quot;D15&quot;).Value = localValue
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q47A()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim localValue As Long</td><td>localValueという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">localValue = 15</td><td>このプロシージャ専用の変数に数値を格納する。</td></tr><tr><td class="mono">Sheets(&quot;スコープ&quot;).Range(&quot;B15&quot;).Value = localValue</td><td>localValueの値をB15（結果A）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr><tr><td class="mono">Sub Q47B()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim localValue As Long</td><td>localValueという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">localValue = 30</td><td>このプロシージャ専用の変数に数値を格納する。</td></tr><tr><td class="mono">Sheets(&quot;スコープ&quot;).Range(&quot;D15&quot;).Value = localValue</td><td>localValueの値をD15（結果B）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q48" data-section="5" data-search="同一モジュールで担当名を共有 スコープ!B23に出力する。Q48Aで変数shared48（String型）へ&quot;山田&quot;を代入し、Q48Bでその値を出力する。同じ標準モジュールに作成し、モジュールレベル変数を使う。A→Bの順に実行。" style="--accent:#467E91">
+  <div class="topline"><span class="num">Q48</span><span class="tag">応用 / スコープ</span><label class="done"><input type="checkbox" data-done="48"> 完了</label></div>
+  <h2>同一モジュールで担当名を共有</h2><p class="task">スコープ!B23に出力する。Q48Aで変数shared48（String型）へ&quot;山田&quot;を代入し、Q48Bでその値を出力する。同じ標準モジュールに作成し、モジュールレベル変数を使う。A→Bの順に実行。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>スコープ!B23</td><td>共有した値</td><td>（空欄）</td><td class="after">山田</td></tr></tbody></table>
+  <label class="code-label" for="entry48">自分のコード（下書き）</label><textarea id="entry48" rows="9" data-entry="48" spellcheck="false" placeholder="Sub Q48()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Subの内部はローカル。宣言セクションのDimは同一モジュール内、Publicは別の標準モジュールからも参照可能。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Dim shared48 As String
+Sub Q48A()
+    shared48 = &quot;山田&quot;
+End Sub
+Sub Q48B()
+    Sheets(&quot;スコープ&quot;).Range(&quot;B23&quot;).Value = shared48
+End Sub</code></pre><button class="copy" data-copy="model48">コードをコピー</button><textarea hidden id="model48">Dim shared48 As String
+Sub Q48A()
+    shared48 = &quot;山田&quot;
+End Sub
+Sub Q48B()
+    Sheets(&quot;スコープ&quot;).Range(&quot;B23&quot;).Value = shared48
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Dim shared48 As String</td><td>宣言セクションでshared48を宣言。同一モジュール内の複数の処理で使える。</td></tr><tr><td class="mono">Sub Q48A()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">shared48 = &quot;山田&quot;</td><td>共有変数に値を保存する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr><tr><td class="mono">Sub Q48B()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;スコープ&quot;).Range(&quot;B23&quot;).Value = shared48</td><td>shared48の値をB23（共有した値）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q49" data-section="5" data-search="異なるモジュールで商品情報を共有 スコープ!B31に出力する。Q49Aで変数shared49（String型）へ&quot;ノート&quot;を代入し、Q49Bでその値を出力する。別々の標準モジュールに作成し、パブリック変数を使う。A→Bの順に実行。" style="--accent:#467E91">
+  <div class="topline"><span class="num">Q49</span><span class="tag">応用 / スコープ</span><label class="done"><input type="checkbox" data-done="49"> 完了</label></div>
+  <h2>異なるモジュールで商品情報を共有</h2><p class="task">スコープ!B31に出力する。Q49Aで変数shared49（String型）へ&quot;ノート&quot;を代入し、Q49Bでその値を出力する。別々の標準モジュールに作成し、パブリック変数を使う。A→Bの順に実行。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>スコープ!B31</td><td>共有した値</td><td>（空欄）</td><td class="after">ノート</td></tr></tbody></table>
+  <label class="code-label" for="entry49">自分のコード（下書き）</label><textarea id="entry49" rows="11" data-entry="49" spellcheck="false" placeholder="Sub Q49()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Subの内部はローカル。宣言セクションのDimは同一モジュール内、Publicは別の標準モジュールからも参照可能。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>&#x27; 標準モジュール Q49_A
+Public shared49 As String
+Sub Q49A()
+    shared49 = &quot;ノート&quot;
+End Sub
+&#x27; 標準モジュール Q49_B
+Sub Q49B()
+    Sheets(&quot;スコープ&quot;).Range(&quot;B31&quot;).Value = shared49
+End Sub</code></pre><button class="copy" data-copy="model49">コードをコピー</button><textarea hidden id="model49">&#x27; 標準モジュール Q49_A
+Public shared49 As String
+Sub Q49A()
+    shared49 = &quot;ノート&quot;
+End Sub
+&#x27; 標準モジュール Q49_B
+Sub Q49B()
+    Sheets(&quot;スコープ&quot;).Range(&quot;B31&quot;).Value = shared49
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">&#x27; 標準モジュール Q49_A</td><td>ここから1個目の標準モジュール。コメントは実行されない。</td></tr><tr><td class="mono">Public shared49 As String</td><td>宣言セクションでshared49を宣言。別の標準モジュールからも参照できる。</td></tr><tr><td class="mono">Sub Q49A()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">shared49 = &quot;ノート&quot;</td><td>共有変数に値を保存する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr><tr><td class="mono">&#x27; 標準モジュール Q49_B</td><td>ここから2個目の標準モジュール。別のモジュールに貼り付ける。</td></tr><tr><td class="mono">Sub Q49B()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;スコープ&quot;).Range(&quot;B31&quot;).Value = shared49</td><td>shared49の値をB31（共有した値）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q50" data-section="5" data-search="異なるモジュールで個数を共有 スコープ!B39に出力する。Q50Aで変数shared50（Long型）へ48を代入し、Q50Bでその値を出力する。別々の標準モジュールに作成し、パブリック変数を使う。A→Bの順に実行。" style="--accent:#467E91">
+  <div class="topline"><span class="num">Q50</span><span class="tag">応用 / スコープ</span><label class="done"><input type="checkbox" data-done="50"> 完了</label></div>
+  <h2>異なるモジュールで個数を共有</h2><p class="task">スコープ!B39に出力する。Q50Aで変数shared50（Long型）へ48を代入し、Q50Bでその値を出力する。別々の標準モジュールに作成し、パブリック変数を使う。A→Bの順に実行。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>スコープ!B39</td><td>共有した値</td><td>（空欄）</td><td class="after">48</td></tr></tbody></table>
+  <label class="code-label" for="entry50">自分のコード（下書き）</label><textarea id="entry50" rows="11" data-entry="50" spellcheck="false" placeholder="Sub Q50()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>Subの内部はローカル。宣言セクションのDimは同一モジュール内、Publicは別の標準モジュールからも参照可能。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>&#x27; 標準モジュール Q50_A
+Public shared50 As Long
+Sub Q50A()
+    shared50 = 48
+End Sub
+&#x27; 標準モジュール Q50_B
+Sub Q50B()
+    Sheets(&quot;スコープ&quot;).Range(&quot;B39&quot;).Value = shared50
+End Sub</code></pre><button class="copy" data-copy="model50">コードをコピー</button><textarea hidden id="model50">&#x27; 標準モジュール Q50_A
+Public shared50 As Long
+Sub Q50A()
+    shared50 = 48
+End Sub
+&#x27; 標準モジュール Q50_B
+Sub Q50B()
+    Sheets(&quot;スコープ&quot;).Range(&quot;B39&quot;).Value = shared50
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">&#x27; 標準モジュール Q50_A</td><td>ここから1個目の標準モジュール。コメントは実行されない。</td></tr><tr><td class="mono">Public shared50 As Long</td><td>宣言セクションでshared50を宣言。別の標準モジュールからも参照できる。</td></tr><tr><td class="mono">Sub Q50A()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">shared50 = 48</td><td>共有変数に値を保存する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr><tr><td class="mono">&#x27; 標準モジュール Q50_B</td><td>ここから2個目の標準モジュール。別のモジュールに貼り付ける。</td></tr><tr><td class="mono">Sub Q50B()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;スコープ&quot;).Range(&quot;B39&quot;).Value = shared50</td><td>shared50の値をB39（共有した値）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q51" data-section="6" data-search="見積金額 総合演習!B7を基準に、単価、数量をOffsetで取得して変数に代入する。見積金額を計算し、F7へ出力する。Sheetsで対象シートを指定する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q51</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="51"> 完了</label></div>
+  <h2>見積金額</h2><p class="task">総合演習!B7を基準に、単価、数量をOffsetで取得して変数に代入する。見積金額を計算し、F7へ出力する。Sheetsで対象シートを指定する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>総合演習!B7</td><td>単価</td><td>1200</td><td class="after">変更なし</td></tr><tr><td>総合演習!C7</td><td>数量</td><td>4</td><td class="after">変更なし</td></tr><tr><td>総合演習!F7</td><td>見積金額</td><td>（空欄）</td><td class="after">4800</td></tr></tbody></table>
+  <label class="code-label" for="entry51">自分のコード（下書き）</label><textarea id="entry51" rows="11" data-entry="51" spellcheck="false" placeholder="Sub Q51()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>基準セルから各入力値を取得。変数を使って計算し、結果を別欄へ。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q51()
+    Dim price As Currency
+    Dim qty As Long
+    Dim total As Currency
+    price = Sheets(&quot;総合演習&quot;).Range(&quot;B7&quot;).Offset(0, 0).Value
+    qty = Sheets(&quot;総合演習&quot;).Range(&quot;B7&quot;).Offset(0, 1).Value
+    total = price * qty
+    Sheets(&quot;総合演習&quot;).Range(&quot;F7&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model51">コードをコピー</button><textarea hidden id="model51">Sub Q51()
+    Dim price As Currency
+    Dim qty As Long
+    Dim total As Currency
+    price = Sheets(&quot;総合演習&quot;).Range(&quot;B7&quot;).Offset(0, 0).Value
+    qty = Sheets(&quot;総合演習&quot;).Range(&quot;B7&quot;).Offset(0, 1).Value
+    total = price * qty
+    Sheets(&quot;総合演習&quot;).Range(&quot;F7&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q51()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim price As Currency</td><td>priceという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim qty As Long</td><td>qtyという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim total As Currency</td><td>totalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">price = Sheets(&quot;総合演習&quot;).Range(&quot;B7&quot;).Offset(0, 0).Value</td><td>B7から0列右の単価を読み、priceへ格納する。</td></tr><tr><td class="mono">qty = Sheets(&quot;総合演習&quot;).Range(&quot;B7&quot;).Offset(0, 1).Value</td><td>B7から1列右の数量を読み、qtyへ格納する。</td></tr><tr><td class="mono">total = price * qty</td><td>price * qtyを計算しtotalへ格納する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;F7&quot;).Value = total</td><td>totalの値をF7（見積金額）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q52" data-section="6" data-search="備品購入費 総合演習!B15を基準に、単価、個数をOffsetで取得して変数に代入する。備品購入費を計算し、F15へ出力する。Sheetsで対象シートを指定する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q52</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="52"> 完了</label></div>
+  <h2>備品購入費</h2><p class="task">総合演習!B15を基準に、単価、個数をOffsetで取得して変数に代入する。備品購入費を計算し、F15へ出力する。Sheetsで対象シートを指定する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>総合演習!B15</td><td>単価</td><td>260</td><td class="after">変更なし</td></tr><tr><td>総合演習!C15</td><td>個数</td><td>15</td><td class="after">変更なし</td></tr><tr><td>総合演習!F15</td><td>備品購入費</td><td>（空欄）</td><td class="after">3900</td></tr></tbody></table>
+  <label class="code-label" for="entry52">自分のコード（下書き）</label><textarea id="entry52" rows="11" data-entry="52" spellcheck="false" placeholder="Sub Q52()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>基準セルから各入力値を取得。変数を使って計算し、結果を別欄へ。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q52()
+    Dim price As Currency
+    Dim qty As Long
+    Dim total As Currency
+    price = Sheets(&quot;総合演習&quot;).Range(&quot;B15&quot;).Offset(0, 0).Value
+    qty = Sheets(&quot;総合演習&quot;).Range(&quot;B15&quot;).Offset(0, 1).Value
+    total = price * qty
+    Sheets(&quot;総合演習&quot;).Range(&quot;F15&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model52">コードをコピー</button><textarea hidden id="model52">Sub Q52()
+    Dim price As Currency
+    Dim qty As Long
+    Dim total As Currency
+    price = Sheets(&quot;総合演習&quot;).Range(&quot;B15&quot;).Offset(0, 0).Value
+    qty = Sheets(&quot;総合演習&quot;).Range(&quot;B15&quot;).Offset(0, 1).Value
+    total = price * qty
+    Sheets(&quot;総合演習&quot;).Range(&quot;F15&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q52()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim price As Currency</td><td>priceという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim qty As Long</td><td>qtyという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim total As Currency</td><td>totalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">price = Sheets(&quot;総合演習&quot;).Range(&quot;B15&quot;).Offset(0, 0).Value</td><td>B15から0列右の単価を読み、priceへ格納する。</td></tr><tr><td class="mono">qty = Sheets(&quot;総合演習&quot;).Range(&quot;B15&quot;).Offset(0, 1).Value</td><td>B15から1列右の個数を読み、qtyへ格納する。</td></tr><tr><td class="mono">total = price * qty</td><td>price * qtyを計算しtotalへ格納する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;F15&quot;).Value = total</td><td>totalの値をF15（備品購入費）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q53" data-section="6" data-search="在庫更新 総合演習!B23を基準に、現在庫、入庫、出庫をOffsetで取得して変数に代入する。在庫更新を計算し、F23へ出力する。Sheetsで対象シートを指定する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q53</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="53"> 完了</label></div>
+  <h2>在庫更新</h2><p class="task">総合演習!B23を基準に、現在庫、入庫、出庫をOffsetで取得して変数に代入する。在庫更新を計算し、F23へ出力する。Sheetsで対象シートを指定する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>総合演習!B23</td><td>現在庫</td><td>80</td><td class="after">変更なし</td></tr><tr><td>総合演習!C23</td><td>入庫</td><td>20</td><td class="after">変更なし</td></tr><tr><td>総合演習!D23</td><td>出庫</td><td>35</td><td class="after">変更なし</td></tr><tr><td>総合演習!F23</td><td>在庫更新</td><td>（空欄）</td><td class="after">65</td></tr></tbody></table>
+  <label class="code-label" for="entry53">自分のコード（下書き）</label><textarea id="entry53" rows="13" data-entry="53" spellcheck="false" placeholder="Sub Q53()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>基準セルから各入力値を取得。変数を使って計算し、結果を別欄へ。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q53()
+    Dim opening As Long
+    Dim received As Long
+    Dim issued As Long
+    Dim total As Long
+    opening = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 0).Value
+    received = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 1).Value
+    issued = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 2).Value
+    total = opening + received - issued
+    Sheets(&quot;総合演習&quot;).Range(&quot;F23&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model53">コードをコピー</button><textarea hidden id="model53">Sub Q53()
+    Dim opening As Long
+    Dim received As Long
+    Dim issued As Long
+    Dim total As Long
+    opening = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 0).Value
+    received = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 1).Value
+    issued = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 2).Value
+    total = opening + received - issued
+    Sheets(&quot;総合演習&quot;).Range(&quot;F23&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q53()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim opening As Long</td><td>openingという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim received As Long</td><td>receivedという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim issued As Long</td><td>issuedという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim total As Long</td><td>totalという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">opening = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 0).Value</td><td>B23から0列右の現在庫を読み、openingへ格納する。</td></tr><tr><td class="mono">received = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 1).Value</td><td>B23から1列右の入庫を読み、receivedへ格納する。</td></tr><tr><td class="mono">issued = Sheets(&quot;総合演習&quot;).Range(&quot;B23&quot;).Offset(0, 2).Value</td><td>B23から2列右の出庫を読み、issuedへ格納する。</td></tr><tr><td class="mono">total = opening + received - issued</td><td>opening + received - issuedを計算しtotalへ格納する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;F23&quot;).Value = total</td><td>totalの値をF23（在庫更新）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q54" data-section="6" data-search="経費精算 総合演習!B31を基準に、電車代、バス代、備品代をOffsetで取得して変数に代入する。経費精算を計算し、F31へ出力する。Sheetsで対象シートを指定する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q54</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="54"> 完了</label></div>
+  <h2>経費精算</h2><p class="task">総合演習!B31を基準に、電車代、バス代、備品代をOffsetで取得して変数に代入する。経費精算を計算し、F31へ出力する。Sheetsで対象シートを指定する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>総合演習!B31</td><td>電車代</td><td>960</td><td class="after">変更なし</td></tr><tr><td>総合演習!C31</td><td>バス代</td><td>440</td><td class="after">変更なし</td></tr><tr><td>総合演習!D31</td><td>備品代</td><td>1500</td><td class="after">変更なし</td></tr><tr><td>総合演習!F31</td><td>経費精算</td><td>（空欄）</td><td class="after">2900</td></tr></tbody></table>
+  <label class="code-label" for="entry54">自分のコード（下書き）</label><textarea id="entry54" rows="13" data-entry="54" spellcheck="false" placeholder="Sub Q54()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>基準セルから各入力値を取得。変数を使って計算し、結果を別欄へ。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q54()
+    Dim train As Currency
+    Dim bus As Currency
+    Dim supplies As Currency
+    Dim total As Currency
+    train = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 0).Value
+    bus = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 1).Value
+    supplies = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 2).Value
+    total = train + bus + supplies
+    Sheets(&quot;総合演習&quot;).Range(&quot;F31&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model54">コードをコピー</button><textarea hidden id="model54">Sub Q54()
+    Dim train As Currency
+    Dim bus As Currency
+    Dim supplies As Currency
+    Dim total As Currency
+    train = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 0).Value
+    bus = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 1).Value
+    supplies = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 2).Value
+    total = train + bus + supplies
+    Sheets(&quot;総合演習&quot;).Range(&quot;F31&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q54()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim train As Currency</td><td>trainという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim bus As Currency</td><td>busという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim supplies As Currency</td><td>suppliesという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim total As Currency</td><td>totalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">train = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 0).Value</td><td>B31から0列右の電車代を読み、trainへ格納する。</td></tr><tr><td class="mono">bus = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 1).Value</td><td>B31から1列右のバス代を読み、busへ格納する。</td></tr><tr><td class="mono">supplies = Sheets(&quot;総合演習&quot;).Range(&quot;B31&quot;).Offset(0, 2).Value</td><td>B31から2列右の備品代を読み、suppliesへ格納する。</td></tr><tr><td class="mono">total = train + bus + supplies</td><td>train + bus + suppliesを計算しtotalへ格納する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;F31&quot;).Value = total</td><td>totalの値をF31（経費精算）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q55" data-section="6" data-search="作業時間の集計 総合演習!B39を基準に、午前時間、午後時間をOffsetで取得して変数に代入する。作業時間の集計を計算し、F39へ出力する。Sheetsで対象シートを指定する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q55</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="55"> 完了</label></div>
+  <h2>作業時間の集計</h2><p class="task">総合演習!B39を基準に、午前時間、午後時間をOffsetで取得して変数に代入する。作業時間の集計を計算し、F39へ出力する。Sheetsで対象シートを指定する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>総合演習!B39</td><td>午前時間</td><td>3.5</td><td class="after">変更なし</td></tr><tr><td>総合演習!C39</td><td>午後時間</td><td>4.25</td><td class="after">変更なし</td></tr><tr><td>総合演習!F39</td><td>作業時間の集計</td><td>（空欄）</td><td class="after">7.75</td></tr></tbody></table>
+  <label class="code-label" for="entry55">自分のコード（下書き）</label><textarea id="entry55" rows="11" data-entry="55" spellcheck="false" placeholder="Sub Q55()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>基準セルから各入力値を取得。変数を使って計算し、結果を別欄へ。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q55()
+    Dim morning As Double
+    Dim afternoon As Double
+    Dim total As Double
+    morning = Sheets(&quot;総合演習&quot;).Range(&quot;B39&quot;).Offset(0, 0).Value
+    afternoon = Sheets(&quot;総合演習&quot;).Range(&quot;B39&quot;).Offset(0, 1).Value
+    total = morning + afternoon
+    Sheets(&quot;総合演習&quot;).Range(&quot;F39&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model55">コードをコピー</button><textarea hidden id="model55">Sub Q55()
+    Dim morning As Double
+    Dim afternoon As Double
+    Dim total As Double
+    morning = Sheets(&quot;総合演習&quot;).Range(&quot;B39&quot;).Offset(0, 0).Value
+    afternoon = Sheets(&quot;総合演習&quot;).Range(&quot;B39&quot;).Offset(0, 1).Value
+    total = morning + afternoon
+    Sheets(&quot;総合演習&quot;).Range(&quot;F39&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q55()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Dim morning As Double</td><td>morningという変数をDouble型で宣言する。小数を含む数値用。</td></tr><tr><td class="mono">Dim afternoon As Double</td><td>afternoonという変数をDouble型で宣言する。小数を含む数値用。</td></tr><tr><td class="mono">Dim total As Double</td><td>totalという変数をDouble型で宣言する。小数を含む数値用。</td></tr><tr><td class="mono">morning = Sheets(&quot;総合演習&quot;).Range(&quot;B39&quot;).Offset(0, 0).Value</td><td>B39から0列右の午前時間を読み、morningへ格納する。</td></tr><tr><td class="mono">afternoon = Sheets(&quot;総合演習&quot;).Range(&quot;B39&quot;).Offset(0, 1).Value</td><td>B39から1列右の午後時間を読み、afternoonへ格納する。</td></tr><tr><td class="mono">total = morning + afternoon</td><td>morning + afternoonを計算しtotalへ格納する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;F39&quot;).Value = total</td><td>totalの値をF39（作業時間の集計）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q56" data-section="6" data-search="請求書の税額と合計 転記元!B87（単価）とC87（数量）を変数に取得。シート名2つと率10%を定数で宣言し、小計・税額・合計を変数で求め、総合演習!B47:D47へ順に出力する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q56</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="56"> 完了</label></div>
+  <h2>請求書の税額と合計</h2><p class="task">転記元!B87（単価）とC87（数量）を変数に取得。シート名2つと率10%を定数で宣言し、小計・税額・合計を変数で求め、総合演習!B47:D47へ順に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B87</td><td>単価</td><td>2500</td><td class="after">変更なし</td></tr><tr><td>転記元!C87</td><td>数量</td><td>4</td><td class="after">変更なし</td></tr><tr><td>総合演習!B47</td><td>小計</td><td>（空欄）</td><td class="after">10000</td></tr><tr><td>総合演習!C47</td><td>税額</td><td>（空欄）</td><td class="after">1000.0</td></tr><tr><td>総合演習!D47</td><td>合計</td><td>（空欄）</td><td class="after">11000.0</td></tr></tbody></table>
+  <label class="code-label" for="entry56">自分のコード（下書き）</label><textarea id="entry56" rows="15" data-entry="56" spellcheck="false" placeholder="Sub Q56()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>シート名と率を定数化し、元データを取得。数値は変数で計算する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q56()
+    Const SRC As String = &quot;転記元&quot;
+    Const DEST As String = &quot;総合演習&quot;
+    Const TAX_RATE As Double = 0.1
+    Dim price As Currency
+    Dim qty As Long
+    Dim subtotal As Currency
+    Dim adjustment As Currency
+    Dim total As Currency
+    price = Sheets(SRC).Range(&quot;B87&quot;).Value
+    qty = Sheets(SRC).Range(&quot;C87&quot;).Value
+    subtotal = price * qty
+    adjustment = subtotal * TAX_RATE
+    total = subtotal + adjustment
+    Sheets(DEST).Range(&quot;B47&quot;).Value = subtotal
+    Sheets(DEST).Range(&quot;C47&quot;).Value = adjustment
+    Sheets(DEST).Range(&quot;D47&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model56">コードをコピー</button><textarea hidden id="model56">Sub Q56()
+    Const SRC As String = &quot;転記元&quot;
+    Const DEST As String = &quot;総合演習&quot;
+    Const TAX_RATE As Double = 0.1
+    Dim price As Currency
+    Dim qty As Long
+    Dim subtotal As Currency
+    Dim adjustment As Currency
+    Dim total As Currency
+    price = Sheets(SRC).Range(&quot;B87&quot;).Value
+    qty = Sheets(SRC).Range(&quot;C87&quot;).Value
+    subtotal = price * qty
+    adjustment = subtotal * TAX_RATE
+    total = subtotal + adjustment
+    Sheets(DEST).Range(&quot;B47&quot;).Value = subtotal
+    Sheets(DEST).Range(&quot;C47&quot;).Value = adjustment
+    Sheets(DEST).Range(&quot;D47&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q56()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Const SRC As String = &quot;転記元&quot;</td><td>SRCをString型の定数として宣言し、&quot;転記元&quot;に固定する。</td></tr><tr><td class="mono">Const DEST As String = &quot;総合演習&quot;</td><td>DESTをString型の定数として宣言し、&quot;総合演習&quot;に固定する。</td></tr><tr><td class="mono">Const TAX_RATE As Double = 0.1</td><td>TAX_RATEをDouble型の定数として宣言し、0.1に固定する。</td></tr><tr><td class="mono">Dim price As Currency</td><td>priceという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim qty As Long</td><td>qtyという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim subtotal As Currency</td><td>subtotalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim adjustment As Currency</td><td>adjustmentという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim total As Currency</td><td>totalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">price = Sheets(SRC).Range(&quot;B87&quot;).Value</td><td>定数SRCのシートにある単価を取得する。</td></tr><tr><td class="mono">qty = Sheets(SRC).Range(&quot;C87&quot;).Value</td><td>定数SRCのシートにある数量を取得する。</td></tr><tr><td class="mono">subtotal = price * qty</td><td>単価×数量で小計を計算する。</td></tr><tr><td class="mono">adjustment = subtotal * TAX_RATE</td><td>小計に定数の率を掛ける。</td></tr><tr><td class="mono">total = subtotal + adjustment</td><td>小計に税額を加える。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;B47&quot;).Value = subtotal</td><td>定数DESTで指定したシートのB47へ小計を入力。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;C47&quot;).Value = adjustment</td><td>定数DESTで指定したシートのC47へ税額を入力。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;D47&quot;).Value = total</td><td>定数DESTで指定したシートのD47へ合計を入力。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q57" data-section="6" data-search="割引見積 転記元!B95（単価）とC95（数量）を変数に取得。シート名2つと率20%を定数で宣言し、小計・割引額・合計を変数で求め、総合演習!B55:D55へ順に出力する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q57</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="57"> 完了</label></div>
+  <h2>割引見積</h2><p class="task">転記元!B95（単価）とC95（数量）を変数に取得。シート名2つと率20%を定数で宣言し、小計・割引額・合計を変数で求め、総合演習!B55:D55へ順に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B95</td><td>単価</td><td>2000</td><td class="after">変更なし</td></tr><tr><td>転記元!C95</td><td>数量</td><td>3</td><td class="after">変更なし</td></tr><tr><td>総合演習!B55</td><td>小計</td><td>（空欄）</td><td class="after">6000</td></tr><tr><td>総合演習!C55</td><td>割引額</td><td>（空欄）</td><td class="after">1200.0</td></tr><tr><td>総合演習!D55</td><td>合計</td><td>（空欄）</td><td class="after">4800.0</td></tr></tbody></table>
+  <label class="code-label" for="entry57">自分のコード（下書き）</label><textarea id="entry57" rows="15" data-entry="57" spellcheck="false" placeholder="Sub Q57()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>シート名と率を定数化し、元データを取得。数値は変数で計算する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q57()
+    Const SRC As String = &quot;転記元&quot;
+    Const DEST As String = &quot;総合演習&quot;
+    Const DISCOUNT_RATE As Double = 0.2
+    Dim price As Currency
+    Dim qty As Long
+    Dim subtotal As Currency
+    Dim adjustment As Currency
+    Dim total As Currency
+    price = Sheets(SRC).Range(&quot;B95&quot;).Value
+    qty = Sheets(SRC).Range(&quot;C95&quot;).Value
+    subtotal = price * qty
+    adjustment = subtotal * DISCOUNT_RATE
+    total = subtotal - adjustment
+    Sheets(DEST).Range(&quot;B55&quot;).Value = subtotal
+    Sheets(DEST).Range(&quot;C55&quot;).Value = adjustment
+    Sheets(DEST).Range(&quot;D55&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model57">コードをコピー</button><textarea hidden id="model57">Sub Q57()
+    Const SRC As String = &quot;転記元&quot;
+    Const DEST As String = &quot;総合演習&quot;
+    Const DISCOUNT_RATE As Double = 0.2
+    Dim price As Currency
+    Dim qty As Long
+    Dim subtotal As Currency
+    Dim adjustment As Currency
+    Dim total As Currency
+    price = Sheets(SRC).Range(&quot;B95&quot;).Value
+    qty = Sheets(SRC).Range(&quot;C95&quot;).Value
+    subtotal = price * qty
+    adjustment = subtotal * DISCOUNT_RATE
+    total = subtotal - adjustment
+    Sheets(DEST).Range(&quot;B55&quot;).Value = subtotal
+    Sheets(DEST).Range(&quot;C55&quot;).Value = adjustment
+    Sheets(DEST).Range(&quot;D55&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q57()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Const SRC As String = &quot;転記元&quot;</td><td>SRCをString型の定数として宣言し、&quot;転記元&quot;に固定する。</td></tr><tr><td class="mono">Const DEST As String = &quot;総合演習&quot;</td><td>DESTをString型の定数として宣言し、&quot;総合演習&quot;に固定する。</td></tr><tr><td class="mono">Const DISCOUNT_RATE As Double = 0.2</td><td>DISCOUNT_RATEをDouble型の定数として宣言し、0.2に固定する。</td></tr><tr><td class="mono">Dim price As Currency</td><td>priceという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim qty As Long</td><td>qtyという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim subtotal As Currency</td><td>subtotalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim adjustment As Currency</td><td>adjustmentという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim total As Currency</td><td>totalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">price = Sheets(SRC).Range(&quot;B95&quot;).Value</td><td>定数SRCのシートにある単価を取得する。</td></tr><tr><td class="mono">qty = Sheets(SRC).Range(&quot;C95&quot;).Value</td><td>定数SRCのシートにある数量を取得する。</td></tr><tr><td class="mono">subtotal = price * qty</td><td>単価×数量で小計を計算する。</td></tr><tr><td class="mono">adjustment = subtotal * DISCOUNT_RATE</td><td>小計に定数の率を掛ける。</td></tr><tr><td class="mono">total = subtotal - adjustment</td><td>小計から割引額を引く。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;B55&quot;).Value = subtotal</td><td>定数DESTで指定したシートのB55へ小計を入力。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;C55&quot;).Value = adjustment</td><td>定数DESTで指定したシートのC55へ割引額を入力。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;D55&quot;).Value = total</td><td>定数DESTで指定したシートのD55へ合計を入力。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q58" data-section="6" data-search="販売報告書 転記元!B103（単価）とC103（数量）を変数に取得。シート名2つと率10%を定数で宣言し、小計・税額・合計を変数で求め、総合演習!B63:D63へ順に出力する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q58</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="58"> 完了</label></div>
+  <h2>販売報告書</h2><p class="task">転記元!B103（単価）とC103（数量）を変数に取得。シート名2つと率10%を定数で宣言し、小計・税額・合計を変数で求め、総合演習!B63:D63へ順に出力する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>転記元!B103</td><td>単価</td><td>750</td><td class="after">変更なし</td></tr><tr><td>転記元!C103</td><td>数量</td><td>12</td><td class="after">変更なし</td></tr><tr><td>総合演習!B63</td><td>小計</td><td>（空欄）</td><td class="after">9000</td></tr><tr><td>総合演習!C63</td><td>税額</td><td>（空欄）</td><td class="after">900.0</td></tr><tr><td>総合演習!D63</td><td>合計</td><td>（空欄）</td><td class="after">9900.0</td></tr></tbody></table>
+  <label class="code-label" for="entry58">自分のコード（下書き）</label><textarea id="entry58" rows="15" data-entry="58" spellcheck="false" placeholder="Sub Q58()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>シート名と率を定数化し、元データを取得。数値は変数で計算する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q58()
+    Const SRC As String = &quot;転記元&quot;
+    Const DEST As String = &quot;総合演習&quot;
+    Const TAX_RATE As Double = 0.1
+    Dim price As Currency
+    Dim qty As Long
+    Dim subtotal As Currency
+    Dim adjustment As Currency
+    Dim total As Currency
+    price = Sheets(SRC).Range(&quot;B103&quot;).Value
+    qty = Sheets(SRC).Range(&quot;C103&quot;).Value
+    subtotal = price * qty
+    adjustment = subtotal * TAX_RATE
+    total = subtotal + adjustment
+    Sheets(DEST).Range(&quot;B63&quot;).Value = subtotal
+    Sheets(DEST).Range(&quot;C63&quot;).Value = adjustment
+    Sheets(DEST).Range(&quot;D63&quot;).Value = total
+End Sub</code></pre><button class="copy" data-copy="model58">コードをコピー</button><textarea hidden id="model58">Sub Q58()
+    Const SRC As String = &quot;転記元&quot;
+    Const DEST As String = &quot;総合演習&quot;
+    Const TAX_RATE As Double = 0.1
+    Dim price As Currency
+    Dim qty As Long
+    Dim subtotal As Currency
+    Dim adjustment As Currency
+    Dim total As Currency
+    price = Sheets(SRC).Range(&quot;B103&quot;).Value
+    qty = Sheets(SRC).Range(&quot;C103&quot;).Value
+    subtotal = price * qty
+    adjustment = subtotal * TAX_RATE
+    total = subtotal + adjustment
+    Sheets(DEST).Range(&quot;B63&quot;).Value = subtotal
+    Sheets(DEST).Range(&quot;C63&quot;).Value = adjustment
+    Sheets(DEST).Range(&quot;D63&quot;).Value = total
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q58()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Const SRC As String = &quot;転記元&quot;</td><td>SRCをString型の定数として宣言し、&quot;転記元&quot;に固定する。</td></tr><tr><td class="mono">Const DEST As String = &quot;総合演習&quot;</td><td>DESTをString型の定数として宣言し、&quot;総合演習&quot;に固定する。</td></tr><tr><td class="mono">Const TAX_RATE As Double = 0.1</td><td>TAX_RATEをDouble型の定数として宣言し、0.1に固定する。</td></tr><tr><td class="mono">Dim price As Currency</td><td>priceという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim qty As Long</td><td>qtyという変数をLong型で宣言する。整数用。</td></tr><tr><td class="mono">Dim subtotal As Currency</td><td>subtotalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim adjustment As Currency</td><td>adjustmentという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">Dim total As Currency</td><td>totalという変数をCurrency型で宣言する。金額など固定小数点数用。</td></tr><tr><td class="mono">price = Sheets(SRC).Range(&quot;B103&quot;).Value</td><td>定数SRCのシートにある単価を取得する。</td></tr><tr><td class="mono">qty = Sheets(SRC).Range(&quot;C103&quot;).Value</td><td>定数SRCのシートにある数量を取得する。</td></tr><tr><td class="mono">subtotal = price * qty</td><td>単価×数量で小計を計算する。</td></tr><tr><td class="mono">adjustment = subtotal * TAX_RATE</td><td>小計に定数の率を掛ける。</td></tr><tr><td class="mono">total = subtotal + adjustment</td><td>小計に税額を加える。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;B63&quot;).Value = subtotal</td><td>定数DESTで指定したシートのB63へ小計を入力。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;C63&quot;).Value = adjustment</td><td>定数DESTで指定したシートのC63へ税額を入力。</td></tr><tr><td class="mono">Sheets(DEST).Range(&quot;D63&quot;).Value = total</td><td>定数DESTで指定したシートのD63へ合計を入力。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q59" data-section="6" data-search="売上一覧の計算式と表示記録 総合演習!B71を基準にOffsetで2列右に単価×数量の数式を入力する。計算結果のTextを取得し、E71に文字列として記録する。Sheetsで対象シートを指定。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q59</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="59"> 完了</label></div>
+  <h2>売上一覧の計算式と表示記録</h2><p class="task">総合演習!B71を基準にOffsetで2列右に単価×数量の数式を入力する。計算結果のTextを取得し、E71に文字列として記録する。Sheetsで対象シートを指定。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>総合演習!B71</td><td>単価</td><td>1200</td><td class="after">変更なし</td></tr><tr><td>総合演習!C71</td><td>数量</td><td>3</td><td class="after">変更なし</td></tr><tr><td>総合演習!D71</td><td>売上</td><td>（空欄）</td><td class="after">3600／数式 =B71*C71</td></tr><tr><td>総合演習!E71</td><td>表示記録</td><td>（空欄）</td><td class="after">3,600円</td></tr></tbody></table>
+  <label class="code-label" for="entry59">自分のコード（下書き）</label><textarea id="entry59" rows="6" data-entry="59" spellcheck="false" placeholder="Sub Q59()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>計算式をFormulaで入力し、結果の表示文字列をTextで取得する。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>Sub Q59()
+    Sheets(&quot;総合演習&quot;).Range(&quot;B71&quot;).Offset(0, 2).Formula = &quot;=B71*C71&quot;
+    Sheets(&quot;総合演習&quot;).Range(&quot;E71&quot;).Value = Sheets(&quot;総合演習&quot;).Range(&quot;B71&quot;).Offset(0, 2).Text
+End Sub</code></pre><button class="copy" data-copy="model59">コードをコピー</button><textarea hidden id="model59">Sub Q59()
+    Sheets(&quot;総合演習&quot;).Range(&quot;B71&quot;).Offset(0, 2).Formula = &quot;=B71*C71&quot;
+    Sheets(&quot;総合演習&quot;).Range(&quot;E71&quot;).Value = Sheets(&quot;総合演習&quot;).Range(&quot;B71&quot;).Offset(0, 2).Text
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">Sub Q59()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;B71&quot;).Offset(0, 2).Formula = &quot;=B71*C71&quot;</td><td>D71へ売上金額の数式を入力する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;E71&quot;).Value = Sheets(&quot;総合演習&quot;).Range(&quot;B71&quot;).Offset(0, 2).Text</td><td>D71の表示「3,600円」をE71に転記する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article><article id="q60" data-section="6" data-search="受注情報の共有と出力 別々の標準モジュールにQ60A、Q60Bを作る。Public変数orderCodeを宣言し、Aで総合演習!B79の受注番号を取得、BでE79に出力する。A→Bの順で実行。Sheetsを指定する。" style="--accent:#3B5987">
+  <div class="topline"><span class="num">Q60</span><span class="tag">応用 / 総合演習</span><label class="done"><input type="checkbox" data-done="60"> 完了</label></div>
+  <h2>受注情報の共有と出力</h2><p class="task">別々の標準モジュールにQ60A、Q60Bを作る。Public変数orderCodeを宣言し、Aで総合演習!B79の受注番号を取得、BでE79に出力する。A→Bの順で実行。Sheetsを指定する。</p><table><thead><tr><th>セル</th><th>項目</th><th>実行前</th><th>実行後</th></tr></thead><tbody><tr><td>総合演習!B79</td><td>受注番号</td><td>O-2026-001</td><td class="after">変更なし</td></tr><tr><td>総合演習!E79</td><td>受注番号の出力</td><td>（空欄）</td><td class="after">O-2026-001</td></tr></tbody></table>
+  <label class="code-label" for="entry60">自分のコード（下書き）</label><textarea id="entry60" rows="11" data-entry="60" spellcheck="false" placeholder="Sub Q60()&#10;&#10;End Sub"></textarea>
+  <div class="details"><details><summary>ヒントを表示</summary><div>別モジュールで使う受注コードをPublicで宣言。先に取得マクロを実行。</div></details>
+  <details><summary>模範解答・1行ずつの解説</summary><div><pre><code>&#x27; 標準モジュール Q60_A
+Public orderCode As String
+Sub Q60A()
+    orderCode = Sheets(&quot;総合演習&quot;).Range(&quot;B79&quot;).Value
+End Sub
+&#x27; 標準モジュール Q60_B
+Sub Q60B()
+    Sheets(&quot;総合演習&quot;).Range(&quot;E79&quot;).Value = orderCode
+End Sub</code></pre><button class="copy" data-copy="model60">コードをコピー</button><textarea hidden id="model60">&#x27; 標準モジュール Q60_A
+Public orderCode As String
+Sub Q60A()
+    orderCode = Sheets(&quot;総合演習&quot;).Range(&quot;B79&quot;).Value
+End Sub
+&#x27; 標準モジュール Q60_B
+Sub Q60B()
+    Sheets(&quot;総合演習&quot;).Range(&quot;E79&quot;).Value = orderCode
+End Sub</textarea><table class="explain"><thead><tr><th>コード</th><th>解説</th></tr></thead><tbody><tr><td class="mono">&#x27; 標準モジュール Q60_A</td><td>取得用の標準モジュール。</td></tr><tr><td class="mono">Public orderCode As String</td><td>パブリック変数を宣言セクションに宣言する。</td></tr><tr><td class="mono">Sub Q60A()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">orderCode = Sheets(&quot;総合演習&quot;).Range(&quot;B79&quot;).Value</td><td>受注番号を共有変数に格納する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr><tr><td class="mono">&#x27; 標準モジュール Q60_B</td><td>出力用の別の標準モジュール。</td></tr><tr><td class="mono">Sub Q60B()</td><td>マクロの開始。実行するプロシージャ名を指定する。</td></tr><tr><td class="mono">Sheets(&quot;総合演習&quot;).Range(&quot;E79&quot;).Value = orderCode</td><td>orderCodeの値をE79（受注番号の出力）に入力する。</td></tr><tr><td class="mono">End Sub</td><td>プロシージャの終了。</td></tr></tbody></table></div></details>
+  </div></article></main><script>
+const K='vba60-20261218-',mem={};function get(k){try{return localStorage.getItem(K+k)??mem[k]??''}catch{return mem[k]??''}}function put(k,v){mem[k]=v;try{localStorage.setItem(K+k,v)}catch{}}
+const articles=[...document.querySelectorAll('article')],done=[...document.querySelectorAll('[data-done]')];
+for(const el of done){el.checked=get('done'+el.dataset.done)==='1';el.addEventListener('change',()=>{put('done'+el.dataset.done,el.checked?'1':'0');update()})}
+for(const el of document.querySelectorAll('[data-entry]')){el.value=get('entry'+el.dataset.entry);el.addEventListener('input',()=>put('entry'+el.dataset.entry,el.value))}
+function update(){let count=done.filter(x=>x.checked).length;document.querySelector('#progressText').textContent=count+' / 60問 完了';document.querySelector('#bar').style.width=(count/60*100)+'%';let n=0;let sel=document.querySelector('#section').value,key=document.querySelector('#search').value.trim().toLowerCase(),todo=document.querySelector('#todo').checked;for(const a of articles){const show=(sel==='all'||a.dataset.section===sel)&&(!key||(a.id+' '+a.dataset.search).toLowerCase().includes(key))&&(!todo||!a.querySelector('[data-done]').checked);a.hidden=!show;if(show)n++}document.querySelector('#filtered').textContent=n+'問表示'}
+for(const id of ['section','search','todo'])document.querySelector('#'+id).addEventListener(id==='search'?'input':'change',update);
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async()=>{const text=document.getElementById(b.dataset.copy).value;try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok){alert('コピーできない場合はコードを選択してコピーしてください。');return}}b.textContent='コピー済み';setTimeout(()=>b.textContent='コードをコピー',1500)});update();
+</script></body></html>
